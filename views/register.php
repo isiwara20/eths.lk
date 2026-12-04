@@ -117,6 +117,7 @@ unset($_SESSION['register_error'], $_SESSION['register_success'], $_SESSION['reg
                 $authPanelBadge = 'Join ETHS.LK Today';
                 $authPanelTitle = 'Equip Your Farm &amp; Business';
                 $authPanelSubtitle = 'Create an account with Eastern Trading House (Pvt) Ltd for fast checkout, order tracking, and dedicated farm support.';
+                $authPanelImage = 'assets/images/auth-register.jpg';
                 include __DIR__ . '/partials/auth-brand-panel.php';
                 ?>
             </div>

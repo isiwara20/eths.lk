@@ -14,11 +14,12 @@ if (!function_exists('ezymart_product_card_metrics')) {
 $cardContext = $cardContext ?? ezymart_build_product_card_context([$prod]);
 $cardBadge = $cardBadge ?? null;
 $cardShowCategory = $cardShowCategory ?? true;
+$cardAnimate = $cardAnimate ?? null;
 $m = ezymart_product_card_metrics($prod, $cardContext);
 $productUrl = BASE_URL . 'product.php?slug=' . rawurlencode($prod['slug'] ?? '');
 $imageUrl = !empty($prod['image']) ? media_image_url($prod['image']) : '';
 ?>
-<article class="ez-product-card"
+<article class="ez-product-card"<?php echo $cardAnimate !== null ? ' data-animate="up" style="--d: ' . (int)$cardAnimate . '"' : ''; ?>
     data-product-id="<?php echo $m['productId']; ?>"
     data-name="<?php echo htmlspecialchars($prod['name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
     data-url="<?php echo htmlspecialchars($productUrl, ENT_QUOTES, 'UTF-8'); ?>"

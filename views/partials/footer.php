@@ -117,6 +117,7 @@
         <div class="footer-bottom-bar">
             <div class="container footer-bottom-content">
                 <p class="footer-bottom-primary">&copy; <?php echo date('Y'); ?> <?php echo ADMIN_BRAND; ?>. All Rights Reserved. <?php echo STORE_OWNER; ?>.</p>
+                <p class="footer-bottom-credit">Developed by <a href="https://www.facebook.com/chandilagroups/" target="_blank" rel="noopener noreferrer">Chandila</a>.</p>
                 <p class="footer-bottom-secondary"><?php echo STORE_TAGLINE; ?> — <?php echo STORE_DOMAIN; ?></p>
             </div>
         </div>

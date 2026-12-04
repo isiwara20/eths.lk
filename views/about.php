@@ -1,7 +1,7 @@
 <?php
 $pageTitle = "About Us - ETHS.LK";
 require_once __DIR__ . '/partials/header.php';
-$aboutBannerUrl = null;
+$aboutBannerUrl = asset_image_url('assets/images/about-hero.jpg');
 ?>
 
 <style>
@@ -763,16 +763,8 @@ $aboutBannerUrl = null;
         <!-- Our Story -->
         <div class="lumak-about-story">
             <div class="lumak-about-story-visual">
-                <div class="lumak-about-story-frame" style="background:radial-gradient(rgba(56,189,248,0.1) 1px,transparent 1px),linear-gradient(145deg,#040608 0%,#070B0E 58%,#0E141B 100%);background-size:20px 20px,100% 100%;padding:36px 28px;color:#fff;">
-                    <img src="<?php echo asset_image_url('assets/images/logobottom.png'); ?>" alt="<?php echo STORE_OWNER; ?>" style="width:auto;height:72px;object-fit:contain;margin:0 auto 22px;display:block;">
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:12px;font-size:12px;font-weight:600;"><i class="fas fa-egg" style="color:#38BDF8;margin-right:6px;"></i>Poultry Farming</div>
-                        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.22);border-radius:12px;padding:12px;font-size:12px;font-weight:600;"><i class="fas fa-paw" style="color:#34D399;margin-right:6px;"></i>Animal Farming</div>
-                        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.22);border-radius:12px;padding:12px;font-size:12px;font-weight:600;"><i class="fas fa-seedling" style="color:#34D399;margin-right:6px;"></i>Agriculture &amp; Garden</div>
-                        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:12px;font-size:12px;font-weight:600;"><i class="fas fa-microchip" style="color:#38BDF8;margin-right:6px;"></i>Electrical Control</div>
-                        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:12px;font-size:12px;font-weight:600;"><i class="fas fa-bolt" style="color:#38BDF8;margin-right:6px;"></i>Animal Fencing</div>
-                        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.22);border-radius:12px;padding:12px;font-size:12px;font-weight:600;"><i class="fas fa-cogs" style="color:#34D399;margin-right:6px;"></i>Food Processing</div>
-                    </div>
+                <div class="lumak-about-story-frame">
+                    <img src="<?php echo asset_image_url('assets/images/about-story.jpg'); ?>" alt="Cattle in a pasture at sunrise" width="960" height="720" loading="lazy" decoding="async">
                 </div>
                 <div class="lumak-about-story-float">
                     <i class="fas fa-truck"></i> Island Wide Delivery

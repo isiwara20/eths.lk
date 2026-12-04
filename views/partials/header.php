@@ -121,7 +121,8 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
         .category-nav .all-categories-btn{background:linear-gradient(135deg,#119655 0%,#0D85B8 100%);color:#ffffff;border:none;display:flex;align-items:center;gap:8px;padding:0 20px;height:100%;min-height:var(--lumak-catnav-h);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;font-family:inherit}
         .all-categories-wrapper{position:relative;height:100%;display:flex;align-items:stretch;flex-shrink:0}
         .all-categories-dropdown{position:absolute;top:100%;left:0;max-height:0;overflow:hidden;opacity:0;z-index:100}
-        .category-nav .category-links{display:flex;align-items:center;overflow-x:auto}
+        .category-nav .category-links{display:flex;align-items:stretch;justify-content:space-between;overflow:hidden;min-width:0;flex:1}
+        .all-cat-label-mid,.all-cat-label-short,.cat-label-mid,.cat-label-short{display:none}
         .category-nav .cat-link{display:flex;align-items:center;padding:0 16px;height:var(--lumak-catnav-h);font-size:12px;font-weight:500;color:rgba(255,255,255,0.88);text-decoration:none;white-space:nowrap}
         .footer{background:#0E141B}
         .container{max-width:1200px;margin:0 auto;padding:0 20px}

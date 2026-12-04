@@ -31,6 +31,27 @@ try {
 }
 $firstFive = array_slice($navCategories, 0, 6);
 
+if (!function_exists('nav_responsive_labels')) {
+    function nav_responsive_labels(string $name, string $slug = ''): array
+    {
+        $slug = strtolower($slug);
+        $map = [
+            'poultry-farming' => ['mid' => 'Poultry', 'short' => 'Poultry'],
+            'animal-farming' => ['mid' => 'Livestock', 'short' => 'Animals'],
+            'agriculture-gardening' => ['mid' => 'Agriculture', 'short' => 'Agri'],
+            'electronics-electrical-accessories' => ['mid' => 'Electronics', 'short' => 'Electrical'],
+            'animal-fencing-security' => ['mid' => 'Fencing', 'short' => 'Fencing'],
+            'food-processing-equipment' => ['mid' => 'Food Tech', 'short' => 'Food'],
+        ];
+        if (isset($map[$slug])) {
+            return ['full' => $name, 'mid' => $map[$slug]['mid'], 'short' => $map[$slug]['short']];
+        }
+        $words = preg_split('/\s+/', trim($name)) ?: [$name];
+        $mid = count($words) > 2 ? implode(' ', array_slice($words, 0, 2)) : $name;
+        return ['full' => $name, 'mid' => $mid, 'short' => $words[0] ?: $name];
+    }
+}
+
 $navScript = strtolower(basename(parse_url($_SERVER['SCRIPT_NAME'] ?? '', PHP_URL_PATH) ?: ''));
 $navCategorySlug = strtolower(trim((string)($_GET['category'] ?? '')));
 $navIsHome = in_array($navScript, ['index.php', ''], true);
@@ -42,8 +63,12 @@ $navIsShop = ($navScript === 'shop.php');
 <div class="category-nav">
     <div class="container category-nav-content">
         <div class="all-categories-wrapper">
-            <button class="all-categories-btn" id="allCatBtn">
-                <i class="fas fa-bars"></i> All Categories <i class="fas fa-chevron-down cat-arrow"></i>
+            <button class="all-categories-btn" id="allCatBtn" aria-label="All Categories">
+                <i class="fas fa-bars"></i>
+                <span class="all-cat-label all-cat-label-full">All Categories</span>
+                <span class="all-cat-label all-cat-label-mid">Categories</span>
+                <span class="all-cat-label all-cat-label-short">Menu</span>
+                <i class="fas fa-chevron-down cat-arrow"></i>
             </button>
             <!-- Mega Dropdown -->
             <div class="all-categories-dropdown" id="allCatDropdown">
@@ -97,16 +122,31 @@ $navIsShop = ($navScript === 'shop.php');
             </div>
         </div>
         <nav class="category-links" aria-label="Main categories">
-            <a href="<?php echo BASE_URL; ?>" class="cat-link<?php echo $navIsHome ? ' active' : ''; ?>">Home</a>
+            <a href="<?php echo BASE_URL; ?>" class="cat-link<?php echo $navIsHome ? ' active' : ''; ?>">
+                <span class="cat-label cat-label-full">Home</span>
+                <span class="cat-label cat-label-mid">Home</span>
+                <span class="cat-label cat-label-short">Home</span>
+            </a>
             <?php foreach ($firstFive as $navCat):
                 $catActive = $navIsShop && $navCategorySlug !== '' && strtolower((string)$navCat['slug']) === $navCategorySlug;
+                $navLabels = nav_responsive_labels((string)$navCat['name'], (string)($navCat['slug'] ?? ''));
             ?>
             <a href="<?php echo BASE_URL; ?>shop.php?category=<?php echo htmlspecialchars($navCat['slug']); ?>" class="cat-link<?php echo $catActive ? ' active' : ''; ?>">
-                <?php echo htmlspecialchars($navCat['name']); ?>
+                <span class="cat-label cat-label-full"><?php echo htmlspecialchars($navLabels['full']); ?></span>
+                <span class="cat-label cat-label-mid"><?php echo htmlspecialchars($navLabels['mid']); ?></span>
+                <span class="cat-label cat-label-short"><?php echo htmlspecialchars($navLabels['short']); ?></span>
             </a>
             <?php endforeach; ?>
-            <a href="<?php echo BASE_URL; ?>about.php" class="cat-link<?php echo $navIsAbout ? ' active' : ''; ?>">About Us</a>
-            <a href="<?php echo BASE_URL; ?>contact.php" class="cat-link<?php echo $navIsContact ? ' active' : ''; ?>">Contact Us</a>
+            <a href="<?php echo BASE_URL; ?>about.php" class="cat-link cat-link-extra<?php echo $navIsAbout ? ' active' : ''; ?>">
+                <span class="cat-label cat-label-full">About Us</span>
+                <span class="cat-label cat-label-mid">About</span>
+                <span class="cat-label cat-label-short">About</span>
+            </a>
+            <a href="<?php echo BASE_URL; ?>contact.php" class="cat-link cat-link-extra<?php echo $navIsContact ? ' active' : ''; ?>">
+                <span class="cat-label cat-label-full">Contact Us</span>
+                <span class="cat-label cat-label-mid">Contact</span>
+                <span class="cat-label cat-label-short">Contact</span>
+            </a>
         </nav>
     </div>
 </div>

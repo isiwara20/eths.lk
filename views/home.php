@@ -102,6 +102,42 @@ try {
 .banner-slider { display: flex; align-items: flex-start; width: 100%; transition: transform 0.5s ease; will-change: transform; }
 .banner-slide { flex: 0 0 100%; flex-shrink: 0; position: relative; width: 100%; display: block; line-height: 0; }
 .banner-slide img { width: 100%; height: auto; max-height: none; min-height: 0; display: block; }
+.banner-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,6,8,0.78) 0%, rgba(4,6,8,0.42) 46%, rgba(4,6,8,0.08) 78%); pointer-events: none; }
+.banner-caption { position: absolute; z-index: 2; left: clamp(20px, 6vw, 72px); top: 46%; transform: translateY(-58%); max-width: min(540px, 78%); color: #fff; line-height: 1.45; text-align: left; }
+.banner-caption-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(17,150,85,0.22); border: 1px solid rgba(52,211,153,0.4); color: #34D399; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.banner-caption h2 { margin: 0 0 10px; font-size: clamp(1.45rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.15; color: #fff; letter-spacing: -0.02em; }
+.banner-caption p { margin: 0 0 18px; font-size: clamp(13px, 1.3vw, 15px); color: rgba(255,255,255,0.88); max-width: 46ch; }
+.banner-caption-short { display: none; }
+.banner-caption-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.banner-caption-btns a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.banner-caption-btns .banner-btn-shop { background: linear-gradient(135deg, #0D85B8 0%, #119655 100%); color: #fff; box-shadow: 0 10px 24px rgba(13,133,184,0.32); }
+.banner-caption-btns .banner-btn-shop:hover { filter: brightness(1.08); color: #fff; }
+.banner-caption-btns .banner-btn-contact { background: rgba(255,255,255,0.1); color: #fff; border: 1.5px solid rgba(255,255,255,0.45); }
+.banner-caption-btns .banner-btn-contact:hover { background: rgba(255,255,255,0.2); color: #fff; }
+.banner-badge-short { display: none; }
+@media (max-width: 768px) {
+    .home-banner { padding-bottom: 72px; }
+    .banner-viewport { height: 380px; }
+    .banner-slider { height: 100%; align-items: stretch; }
+    .banner-slide { height: 100%; }
+    .banner-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .banner-slide::after { background: linear-gradient(180deg, rgba(4,6,8,0.2) 0%, rgba(4,6,8,0.45) 38%, rgba(4,6,8,0.88) 100%); }
+    .banner-caption { left: 14px; right: 14px; top: auto; bottom: 52px; transform: none; max-width: none; }
+    .banner-caption-badge { font-size: 10px; margin-bottom: 8px; padding: 5px 10px; }
+    .banner-badge-full { display: none; }
+    .banner-badge-short { display: inline; }
+    .banner-caption p { display: none; }
+    .banner-caption p.banner-caption-short { display: block; margin: 0 0 12px; font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,0.9); max-width: 36ch; }
+    .banner-caption h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .banner-caption-btns { gap: 8px; }
+    .banner-caption-btns a { padding: 9px 14px; font-size: 13px; justify-content: center; }
+}
+@media (max-width: 420px) {
+    .banner-viewport { height: 360px; }
+    .banner-caption h2 { font-size: 1.1rem; }
+    .banner-caption-btns { flex-direction: column; }
+    .banner-caption-btns a { width: 100%; }
+}
 
 .banner-dots { position: absolute; bottom: clamp(118px, 13vw, 142px); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
 .banner-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(0,82,212,0.2); cursor: pointer; transition: all 0.3s; }
@@ -225,7 +261,7 @@ try {
 
 /* Tablet — single row, equal columns */
 @media (max-width: 991px) and (min-width: 576px) {
-    .category-icon-bar-section { margin-top: -108px; }
+    .category-icon-bar-section { margin-top: -72px; }
     .category-icon-bar {
         display: flex;
         flex-direction: row;
@@ -250,7 +286,7 @@ try {
 /* Mobile — single row, short labels */
 @media (max-width: 575px) {
     .category-icon-bar-section {
-        margin-top: -92px;
+        margin-top: -64px;
         margin-bottom: 28px;
         padding: 0 8px;
     }
@@ -287,6 +323,21 @@ try {
     .category-icon-item { padding: 4px 1px; }
     .category-icon-circle i { font-size: 18px; }
     .category-icon-label { font-size: 7px; }
+}
+
+/* Scroll reveal */
+[data-animate] {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.7, 0.25, 1);
+    transition-delay: calc(var(--d, 0) * 70ms);
+}
+[data-animate="left"] { transform: translateX(-40px); }
+[data-animate="right"] { transform: translateX(40px); }
+[data-animate="zoom"] { transform: translateY(24px) scale(0.96); }
+[data-animate].is-shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    [data-animate] { opacity: 1; transform: none; transition: none; }
 }
 
 /* Brands Strip */
@@ -554,6 +605,43 @@ try {
     object-position: center top;
     display: block;
 }
+.split-banner-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.split-banner-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 148px;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.14);
+}
+.skincare-split-media .split-banner-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+}
+.split-banner-card:hover img { transform: scale(1.06); }
+.split-banner-card .split-banner-copy {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 36px 12px 12px;
+    background: linear-gradient(180deg, transparent 0%, rgba(4, 6, 8, 0.9) 78%);
+}
+.split-banner-card strong { display: block; font-size: 13px; margin-bottom: 2px; color: #fff; }
+.split-banner-card em { display: block; font-style: normal; font-size: 11px; line-height: 1.35; color: rgba(255,255,255,0.86); }
 .skincare-split-trust {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -600,9 +688,7 @@ try {
         min-height: 0;
     }
     .skincare-split-media {
-        order: -1;
-        min-height: 280px;
-        max-height: 360px;
+        display: none;
     }
     .skincare-split-trust {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1012,11 +1098,32 @@ try {
     <?php if (!empty($banners)): ?>
     <div class="banner-viewport">
     <div class="banner-slider" id="bannerSlider">
-        <?php foreach ($banners as $idx => $banner): ?>
+        <?php foreach ($banners as $idx => $banner):
+            $bannerTitle = trim((string)($banner['title'] ?? ''));
+            if ($bannerTitle === '') {
+                $bannerTitle = 'Farm Equipment for Every Season';
+            }
+            $bannerHref = trim((string)($banner['link'] ?? ''));
+            if ($bannerHref === '') {
+                $bannerHref = BASE_URL . 'shop.php';
+            } elseif (!preg_match('#^https?://#i', $bannerHref)) {
+                $bannerHref = BASE_URL . ltrim($bannerHref, '/');
+            }
+        ?>
         <div class="banner-slide">
             <img src="<?php echo htmlspecialchars(media_image_url($banner['image'])); ?>"
-                 alt="<?php echo htmlspecialchars($banner['title'] ?? ''); ?>"
+                 alt="<?php echo htmlspecialchars($bannerTitle); ?>"
                  <?php if ($idx === 0): ?>fetchpriority="high" loading="eager" decoding="sync"<?php else: ?>loading="lazy" decoding="async"<?php endif; ?>>
+            <div class="banner-caption">
+                <span class="banner-caption-badge"><i class="fas fa-tractor"></i> <span class="banner-badge-full"><?php echo htmlspecialchars(STORE_TAGLINE); ?></span><span class="banner-badge-short">ETHS.LK</span></span>
+                <h2><?php echo htmlspecialchars($bannerTitle); ?></h2>
+                <p>Poultry, livestock, agriculture, fencing, electrical, and food processing equipment — delivered island wide by <?php echo htmlspecialchars(STORE_OWNER); ?>.</p>
+                <p class="banner-caption-short">Poultry, livestock and farm equipment, delivered island wide across Sri Lanka.</p>
+                <div class="banner-caption-btns">
+                    <a class="banner-btn-shop" href="<?php echo htmlspecialchars($bannerHref); ?>">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    <a class="banner-btn-contact" href="<?php echo BASE_URL; ?>contact.php"><i class="fas fa-headset"></i> Contact Us</a>
+                </div>
+            </div>
         </div>
         <?php endforeach; ?>
         </div>
@@ -1124,7 +1231,7 @@ foreach ($categoryIconBarConfig as $cfg) {
 <!-- Category Icon Bar (half over banner, half over content) -->
 <div class="category-icon-bar-section">
     <div class="container">
-        <div class="category-icon-bar">
+        <div class="category-icon-bar" data-animate="zoom">
             <?php foreach ($iconBarItems as $item):
                 $href = !empty($item['link'])
                     ? BASE_URL . $item['link']
@@ -1148,7 +1255,7 @@ foreach ($categoryIconBarConfig as $cfg) {
 <?php if ($megaDealsEnabled && !empty($megaDeals)): ?>
 <section class="home-mega-deals">
     <div class="container">
-        <div class="mega-deals-header">
+        <div class="mega-deals-header" data-animate="up">
             <div class="mega-title">
                 <i class="fas fa-fire fire-icon"></i>
                 <h2>Weekly Deals</h2>
@@ -1157,8 +1264,8 @@ foreach ($categoryIconBarConfig as $cfg) {
             <a href="<?php echo BASE_URL; ?>shop.php?deals=hot-deals">View All <i class="fas fa-arrow-right"></i></a>
         </div>
         <div class="mega-deals-grid">
-            <?php foreach ($megaDeals as $deal): ?>
-            <div class="mega-deal-card">
+            <?php foreach ($megaDeals as $dealIndex => $deal): ?>
+            <div class="mega-deal-card" data-animate="up" style="--d: <?php echo (int)$dealIndex; ?>">
                 <div class="mega-deal-img-wrap">
                     <a href="<?php echo BASE_URL; ?>product.php?slug=<?php echo htmlspecialchars($deal['slug']); ?>">
                         <?php if ($deal['image']): ?>
@@ -1196,7 +1303,7 @@ foreach ($categoryIconBarConfig as $cfg) {
 <!-- Popular Categories -->
 <section class="home-categories">
     <div class="container">
-        <div class="home-section-title">
+        <div class="home-section-title" data-animate="up">
             <span class="section-title-label">
                 <span class="home-section-icon collections" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
                 Shop By Collection
@@ -1205,10 +1312,10 @@ foreach ($categoryIconBarConfig as $cfg) {
         </div>
         <div class="categories-grid">
             <?php if (!empty($categories)): ?>
-                <?php foreach (array_slice($categories, 0, 6) as $cat):
+                <?php foreach (array_slice($categories, 0, 6) as $catIndex => $cat):
                     $catIcon = resolve_category_icon($cat['name'] ?? '', $cat['slug'] ?? '', $categoryIconBarConfig);
                 ?>
-                <a href="<?php echo BASE_URL; ?>shop.php?category=<?php echo htmlspecialchars($cat['slug']); ?>" class="category-card">
+                <a href="<?php echo BASE_URL; ?>shop.php?category=<?php echo htmlspecialchars($cat['slug']); ?>" class="category-card" data-animate="up" style="--d: <?php echo (int)$catIndex; ?>">
                     <?php if (!empty($cat['image'])): ?>
                     <img src="<?php echo htmlspecialchars(media_image_url($cat['image'])); ?>" alt="<?php echo htmlspecialchars($cat['name']); ?>" class="category-card-image" loading="lazy">
                     <?php else: ?>
@@ -1255,7 +1362,7 @@ foreach ($categoryIconBarConfig as $cfg) {
 <!-- Best Sellers -->
 <section class="home-products">
     <div class="container">
-        <div class="home-section-title">
+        <div class="home-section-title" data-animate="up">
             <span class="section-title-label">
                 <span class="home-section-icon popular" aria-hidden="true"><i class="fas fa-fire"></i></span>
                 Popular Picks
@@ -1265,10 +1372,12 @@ foreach ($categoryIconBarConfig as $cfg) {
         <div class="products-grid">
             <?php
             $cardContext = ezymart_build_product_card_context($featuredProducts);
-            foreach ($featuredProducts as $prod):
+            foreach ($featuredProducts as $prodIndex => $prod):
                 $cardBadge = !empty($prod['featured']) ? 'bestseller' : null;
+                $cardAnimate = (int)$prodIndex;
                 include __DIR__ . '/partials/product-card.php';
             endforeach;
+            unset($cardAnimate);
             ?>
         </div>
         <?php if (!empty($featuredProducts)): ?>
@@ -1281,7 +1390,7 @@ foreach ($categoryIconBarConfig as $cfg) {
 <section class="skincare-split" aria-label="Farm, poultry and agricultural equipment">
     <div class="container">
         <div class="skincare-split-wrap" style="border:1px solid #D1E2EC; box-shadow:0 24px 60px rgba(7, 11, 14, 0.12);">
-            <div class="skincare-split-content" style="background:radial-gradient(circle at 88% 18%, rgba(17, 150, 85, 0.28) 0%, transparent 48%), radial-gradient(circle at 12% 88%, rgba(13, 133, 184, 0.28) 0%, transparent 46%), linear-gradient(145deg, #040608 0%, #070B0E 55%, #0E141B 100%);">
+            <div class="skincare-split-content" data-animate="left" style="background:radial-gradient(circle at 88% 18%, rgba(17, 150, 85, 0.28) 0%, transparent 48%), radial-gradient(circle at 12% 88%, rgba(13, 133, 184, 0.28) 0%, transparent 46%), linear-gradient(145deg, #040608 0%, #070B0E 55%, #0E141B 100%);">
                 <span class="skincare-split-tag" style="color:#34D399;">Eastern Trading House (Pvt) Ltd</span>
                 <h2>Complete Farm, Poultry<br>&amp; Equipment Solutions</h2>
                 <p class="skincare-split-lead">From egg incubators, brooders, and dairy equipment to irrigation systems, electric fencing, controllers, and food processing machines — delivered island wide across Sri Lanka.</p>
@@ -1303,42 +1412,36 @@ foreach ($categoryIconBarConfig as $cfg) {
                     </a>
                 </div>
             </div>
-            <div class="skincare-split-media" style="background:radial-gradient(rgba(56,189,248,0.1) 1px, transparent 1px), linear-gradient(145deg, #070B0E 0%, #0E141B 100%); background-size: 20px 20px, 100% 100%; display:flex; align-items:center; justify-content:center; padding:28px;">
-                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=poultry-farming" style="background:rgba(255,255,255,0.04); border:1px solid rgba(56,189,248,0.22); border-radius:14px; padding:16px; text-decoration:none; color:#fff; transition:all 0.22s;">
-                        <i class="fas fa-egg" style="font-size:20px; color:#38BDF8; margin-bottom:8px; display:block;"></i>
-                        <strong style="display:block; font-size:13px; margin-bottom:3px; color:#fff;">Poultry Farming</strong>
-                        <span style="font-size:11px; color:rgba(255,255,255,0.68);">Incubators, feeders, drinkers &amp; cages</span>
+            <div class="skincare-split-media" data-animate="right" style="background:radial-gradient(rgba(56,189,248,0.1) 1px, transparent 1px), linear-gradient(145deg, #070B0E 0%, #0E141B 100%); background-size: 20px 20px, 100% 100%; display:flex; align-items:center; justify-content:center; padding:28px;">
+                <div class="split-banner-grid">
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=poultry-farming" class="split-banner-card">
+                        <img src="<?php echo asset_image_url('uploads/categories/poultry-farming.jpg'); ?>" alt="" loading="lazy" decoding="async">
+                        <span class="split-banner-copy"><strong>Poultry Farming</strong><em>Incubators, feeders, drinkers &amp; cages</em></span>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=animal-farming" style="background:rgba(255,255,255,0.04); border:1px solid rgba(52,211,153,0.22); border-radius:14px; padding:16px; text-decoration:none; color:#fff; transition:all 0.22s;">
-                        <i class="fas fa-paw" style="font-size:20px; color:#34D399; margin-bottom:8px; display:block;"></i>
-                        <strong style="display:block; font-size:13px; margin-bottom:3px; color:#fff;">Animal Farming</strong>
-                        <span style="font-size:11px; color:rgba(255,255,255,0.68);">Cattle, goat, pig &amp; milking gear</span>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=animal-farming" class="split-banner-card">
+                        <img src="<?php echo asset_image_url('uploads/categories/animal-farming.jpg'); ?>" alt="" loading="lazy" decoding="async">
+                        <span class="split-banner-copy"><strong>Animal Farming</strong><em>Cattle, goat, pig &amp; milking gear</em></span>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=agriculture-gardening" style="background:rgba(255,255,255,0.04); border:1px solid rgba(52,211,153,0.22); border-radius:14px; padding:16px; text-decoration:none; color:#fff; transition:all 0.22s;">
-                        <i class="fas fa-seedling" style="font-size:20px; color:#34D399; margin-bottom:8px; display:block;"></i>
-                        <strong style="display:block; font-size:13px; margin-bottom:3px; color:#fff;">Agriculture &amp; Garden</strong>
-                        <span style="font-size:11px; color:rgba(255,255,255,0.68);">Chaff cutters, pumps &amp; irrigation</span>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=agriculture-gardening" class="split-banner-card">
+                        <img src="<?php echo asset_image_url('uploads/categories/agriculture-gardening.jpg'); ?>" alt="" loading="lazy" decoding="async">
+                        <span class="split-banner-copy"><strong>Agriculture &amp; Garden</strong><em>Chaff cutters, pumps &amp; irrigation</em></span>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=electronics-electrical-accessories" style="background:rgba(255,255,255,0.04); border:1px solid rgba(56,189,248,0.22); border-radius:14px; padding:16px; text-decoration:none; color:#fff; transition:all 0.22s;">
-                        <i class="fas fa-microchip" style="font-size:20px; color:#38BDF8; margin-bottom:8px; display:block;"></i>
-                        <strong style="display:block; font-size:13px; margin-bottom:3px; color:#fff;">Electronics &amp; Control</strong>
-                        <span style="font-size:11px; color:rgba(255,255,255,0.68);">Controllers, sensors, timers &amp; motors</span>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=electronics-electrical-accessories" class="split-banner-card">
+                        <img src="<?php echo asset_image_url('uploads/categories/electronics-electrical-accessories.jpg'); ?>" alt="" loading="lazy" decoding="async">
+                        <span class="split-banner-copy"><strong>Electronics &amp; Control</strong><em>Controllers, sensors, timers &amp; motors</em></span>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=animal-fencing-security" style="background:rgba(255,255,255,0.04); border:1px solid rgba(56,189,248,0.22); border-radius:14px; padding:16px; text-decoration:none; color:#fff; transition:all 0.22s;">
-                        <i class="fas fa-bolt" style="font-size:20px; color:#38BDF8; margin-bottom:8px; display:block;"></i>
-                        <strong style="display:block; font-size:13px; margin-bottom:3px; color:#fff;">Animal Fencing</strong>
-                        <span style="font-size:11px; color:rgba(255,255,255,0.68);">Galvanized wire, energizers &amp; insulators</span>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=animal-fencing-security" class="split-banner-card">
+                        <img src="<?php echo asset_image_url('uploads/categories/animal-fencing-security.jpg'); ?>" alt="" loading="lazy" decoding="async">
+                        <span class="split-banner-copy"><strong>Animal Fencing</strong><em>Galvanized wire, energizers &amp; insulators</em></span>
                     </a>
-                    <a href="<?php echo BASE_URL; ?>shop.php?category=food-processing-equipment" style="background:rgba(255,255,255,0.04); border:1px solid rgba(52,211,153,0.22); border-radius:14px; padding:16px; text-decoration:none; color:#fff; transition:all 0.22s;">
-                        <i class="fas fa-cogs" style="font-size:20px; color:#34D399; margin-bottom:8px; display:block;"></i>
-                        <strong style="display:block; font-size:13px; margin-bottom:3px; color:#fff;">Food Processing</strong>
-                        <span style="font-size:11px; color:rgba(255,255,255,0.68);">Dehydrators, dryers &amp; stainless gear</span>
+                    <a href="<?php echo BASE_URL; ?>shop.php?category=food-processing-equipment" class="split-banner-card">
+                        <img src="<?php echo asset_image_url('uploads/categories/food-processing-equipment.jpg'); ?>" alt="" loading="lazy" decoding="async">
+                        <span class="split-banner-copy"><strong>Food Processing</strong><em>Dehydrators, dryers &amp; stainless gear</em></span>
                     </a>
                 </div>
             </div>
         </div>
-        <div class="skincare-split-trust">
+        <div class="skincare-split-trust" data-animate="up" style="--d: 1">
             <a href="<?php echo BASE_URL; ?>shop.php?category=poultry-farming">
                 <i class="fas fa-egg"></i>
                 <div>
@@ -1375,7 +1478,7 @@ foreach ($categoryIconBarConfig as $cfg) {
 <section class="home-about">
     <div class="container">
         <div class="home-about-shell">
-            <div class="home-about-panel">
+            <div class="home-about-panel" data-animate="left">
                 <div class="home-about-panel-inner">
                     <div class="home-about-copy">
                         <p class="home-about-tag"><?php echo STORE_OWNER; ?></p>
@@ -1418,7 +1521,7 @@ foreach ($categoryIconBarConfig as $cfg) {
                     </div>
                 </div>
             </div>
-            <div class="home-about-photo" style="background:linear-gradient(135deg, #070B0E 0%, #0E141B 58%, #119655 100%); display:flex; align-items:center; justify-content:center; padding:32px; text-align:center;">
+            <div class="home-about-photo" data-animate="right" style="background:linear-gradient(135deg, #070B0E 0%, #0E141B 58%, #119655 100%); display:flex; align-items:center; justify-content:center; padding:32px; text-align:center;">
                 <div style="position:relative; z-index:2; max-width:340px;">
                     <?php echo render_asset_image('assets/images/logobottom.png', [
                         'alt' => 'Eastern Trading House (Pvt) Ltd — ETHS.LK',
@@ -1433,7 +1536,7 @@ foreach ($categoryIconBarConfig as $cfg) {
                 </div>
             </div>
         </div>
-        <div class="home-about-strip">
+        <div class="home-about-strip" data-animate="up">
             <div class="home-about-strip-item">
                 <i class="fas fa-map-marker-alt"></i>
                 <div>
@@ -1468,9 +1571,9 @@ foreach ($categoryIconBarConfig as $cfg) {
 
 <!-- Testimonials -->
 <?php if (!empty($testimonials)): ?>
-<section class="home-testimonials">
+<section class="home-testimonials" data-animate="up">
     <div class="container">
-        <div class="home-section-title">
+        <div class="home-section-title" data-animate="up">
             <span>What Customers Say</span>
         </div>
         <div class="testimonials-slider-wrap">
@@ -1629,6 +1732,33 @@ function updateDots() {
 })();
 </script>
 
+<script>
+(function () {
+    function show(el) { el.classList.add('is-shown'); }
+    function initHomeReveal() {
+        var nodes = document.querySelectorAll('[data-animate]:not(.is-shown)');
+        if (!nodes.length) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+            nodes.forEach(show);
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                show(entry.target);
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+        nodes.forEach(function (node) { observer.observe(node); });
+    }
+    document.addEventListener('turbo:load', initHomeReveal);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHomeReveal);
+    } else {
+        initHomeReveal();
+    }
+})();
+</script>
 <?php require_once __DIR__ . '/partials/footer.php'; ?>
 
 <?php

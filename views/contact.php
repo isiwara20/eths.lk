@@ -3,7 +3,7 @@ $pageTitle = "Contact Us - ETHS.LK";
 require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../helpers/sms.php';
 require_once __DIR__ . '/partials/header.php';
-$contactBannerUrl = null;
+$contactBannerUrl = asset_image_url('assets/images/contact-banner.jpg');
 ?>
 
 <style>
@@ -32,7 +32,7 @@ $contactBannerUrl = null;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center center;
+    object-position: 72% center;
     display: block;
 }
 .lumak-contact-hero-overlay {
@@ -213,6 +213,20 @@ a.lumak-contact-quick-item {
     display: flex;
     flex-direction: column;
     gap: 14px;
+}
+.lumak-contact-side-photo {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 240px;
+    border: 1px solid #D1E2EC;
+    box-shadow: 0 12px 32px rgba(7, 11, 14, 0.08);
+}
+.lumak-contact-side-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
 }
 
 .lumak-contact-info-card {
@@ -905,6 +919,9 @@ a.lumak-contact-quick-item {
         <div class="lumak-contact-grid">
             <!-- Left: Contact info -->
             <div class="lumak-contact-info-stack">
+                <div class="lumak-contact-side-photo">
+                    <img src="<?php echo asset_image_url('assets/images/contact-side.jpg'); ?>" alt="Farmers working in a green field" width="800" height="480" loading="lazy" decoding="async">
+                </div>
                 <div class="lumak-contact-info-card">
                     <div class="lumak-contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
                     <div class="lumak-contact-info-content">

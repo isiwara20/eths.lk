@@ -71,6 +71,7 @@ unset($_SESSION['fp_error'], $_SESSION['fp_success'], $_SESSION['fp_email']);
                 $authPanelBadge = 'Account Recovery';
                 $authPanelTitle = 'Reset Your ETHS.LK Password';
                 $authPanelSubtitle = 'Enter your registered email address to receive a secure password reset link from Eastern Trading House (Pvt) Ltd.';
+                $authPanelImage = 'assets/images/auth-forgot.jpg';
                 include __DIR__ . '/partials/auth-brand-panel.php';
                 ?>
             </div>

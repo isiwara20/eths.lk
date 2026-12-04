@@ -161,6 +161,7 @@ unset($_SESSION['login_error'], $_SESSION['login_email']);
                 $authPanelBadge = 'Welcome Back to ETHS.LK';
                 $authPanelTitle = 'Eastern Trading House (Pvt) Ltd';
                 $authPanelSubtitle = 'Sign in to manage your farm equipment orders, track deliveries island wide, and access warranty support.';
+                $authPanelImage = 'assets/images/auth-login.jpg';
                 include __DIR__ . '/partials/auth-brand-panel.php';
                 ?>
             </div>
