@@ -65,12 +65,16 @@ if (!empty($appliedCode) && $subtotal > 0) {
     } catch (Exception $e) {}
 }
 
-// Delivery fee from admin settings
-require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
-$settingsDAL = new SiteSettingsDAL();
-$deliveryFeeAmount = (int)$settingsDAL->get('delivery_fee', '250');
-$freeDeliveryThreshold = (int)$settingsDAL->get('free_delivery_threshold', '2500');
-$deliveryFee = ($freeDeliveryThreshold > 0 && $subtotal >= $freeDeliveryThreshold) ? 0 : $deliveryFeeAmount;
+// Delivery fee from admin settings (per item quantity)
+require_once __DIR__ . '/../dal/ShippingRatesDAL.php';
+$shippingDAL = new ShippingRatesDAL();
+$itemQuantity = 0;
+foreach ($cartItems as $item) {
+    $itemQuantity += (int)$item['quantity'];
+}
+$deliveryFee = empty($cartItems)
+    ? 0
+    : $shippingDAL->calculateFee(ShippingRatesDAL::SRI_LANKA_CODE, $subtotal, $itemQuantity);
 $total = $subtotal - $discount + $deliveryFee;
 
 // Get random products for "You May Also Like"
@@ -283,6 +287,28 @@ try {
 .cart-suggest-action { padding: 0 14px 14px; }
 .cart-suggest-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 9px; background: #fff; color: var(--purple-primary, #119655); border: 1.5px solid #D1E2EC; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
 .cart-suggest-btn:hover { background: #0D85B8; color: #ffffff; border-color: #119655; }
+
+html[data-theme="dark"] .cart-section { background: var(--bg-page); }
+html[data-theme="dark"] .cart-table-wrap,
+html[data-theme="dark"] .cart-table tbody tr,
+html[data-theme="dark"] .order-summary,
+html[data-theme="dark"] .cart-suggest-card { background: var(--card-bg); border-color: var(--border-color); }
+html[data-theme="dark"] .cart-product-img,
+html[data-theme="dark"] .cart-suggest-img { background: var(--bg-elevated); }
+html[data-theme="dark"] .cart-product-info h4,
+html[data-theme="dark"] .cart-product-info h4 a,
+html[data-theme="dark"] .cart-suggest-body h4,
+html[data-theme="dark"] .cart-suggestions-header h2,
+html[data-theme="dark"] .cart-suggest-price .current { color: var(--text-primary); }
+html[data-theme="dark"] .summary-row span,
+html[data-theme="dark"] .clear-cart-btn { color: var(--text-body); }
+html[data-theme="dark"] .clear-cart-btn,
+html[data-theme="dark"] .btn-whatsapp-checkout,
+html[data-theme="dark"] .cart-suggest-btn { background: var(--bg-elevated); border-color: var(--border-color); }
+html[data-theme="dark"] .cart-view-all,
+html[data-theme="dark"] .cart-product-info .cart-stock,
+html[data-theme="dark"] .summary-row.discount strong { color: var(--eths-green-glow); }
+html[data-theme="dark"] .cart-suggest-btn { color: var(--eths-blue-glow); }
 </style>
 
 <!-- Breadcrumb -->
@@ -344,7 +370,7 @@ try {
                                         <div class="cart-product-info">
                                             <h4><a href="<?php echo BASE_URL; ?>product.php?slug=<?php echo htmlspecialchars($item['slug']); ?>"><?php echo htmlspecialchars($item['name']); ?></a></h4>
                                             <?php if (!empty($item['variation_label'])): ?>
-                                            <span class="cart-author" style="color:#119655; font-weight:600;"><?php echo htmlspecialchars($item['variation_label']); ?></span>
+                                            <span class="cart-author" style="color:var(--eths-green-glow, #119655); font-weight:600;"><?php echo htmlspecialchars($item['variation_label']); ?></span>
                                             <?php endif; ?>
                                             <span class="cart-author">by <?php echo htmlspecialchars($item['author']); ?></span>
                                             <div class="cart-stock"><i class="fas fa-check-circle"></i> In Stock</div>
@@ -416,7 +442,7 @@ try {
                     <strong class="cart-delivery-value"><?php echo format_price($deliveryFee); ?></strong>
                 </div>
                 <?php endif; ?>
-                <p style="font-size:10px; color:#888; margin:-4px 0 8px;">Sri Lanka estimate. International shipping is calculated at checkout.</p>
+                <p style="font-size:10px; color:#888; margin:-4px 0 8px;">Sri Lanka estimate (per item × quantity). International shipping is calculated at checkout.</p>
                 <div class="summary-row total">
                     <span>Total</span>
                     <strong class="cart-total-value"><?php echo format_price($total); ?></strong>

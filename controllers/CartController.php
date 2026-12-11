@@ -128,11 +128,15 @@ switch ($action) {
                     }
                 } catch (Exception $e) {}
             }
-            require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
-            $settingsDAL = new SiteSettingsDAL();
-            $deliveryFeeAmount = (int)$settingsDAL->get('delivery_fee', '250');
-            $freeDeliveryThreshold = (int)$settingsDAL->get('free_delivery_threshold', '2500');
-            $deliveryFee = ($freeDeliveryThreshold > 0 && $subtotal >= $freeDeliveryThreshold) ? 0 : $deliveryFeeAmount;
+            require_once __DIR__ . '/../dal/ShippingRatesDAL.php';
+            $shippingDAL = new ShippingRatesDAL();
+            $itemQuantity = 0;
+            foreach ($cartItems as $item) {
+                $itemQuantity += (int)$item['quantity'];
+            }
+            $deliveryFee = empty($cartItems)
+                ? 0
+                : $shippingDAL->calculateFee(ShippingRatesDAL::SRI_LANKA_CODE, $subtotal, $itemQuantity);
             $total = $subtotal - $discount + $deliveryFee;
             echo json_encode([
                 'success' => true,

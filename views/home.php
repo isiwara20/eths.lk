@@ -1091,6 +1091,86 @@ try {
     .brands-all-img { max-height: none; width: 100%; height: auto; }
     .brands-card { padding: 16px 14px; }
 }
+
+/* Dark mode overrides */
+html[data-theme="dark"] .category-icon-item { color: var(--text-primary); }
+html[data-theme="dark"] .category-icon-label { color: var(--text-primary); }
+html[data-theme="dark"] .category-icon-circle i { color: var(--eths-blue-glow); }
+html[data-theme="dark"] .category-icon-item:nth-child(even) .category-icon-circle i { color: var(--eths-green-glow); }
+html[data-theme="dark"] .category-icon-item:hover .category-icon-label { color: var(--eths-blue-glow); }
+
+html[data-theme="dark"] .brands-strip,
+html[data-theme="dark"] .home-categories,
+html[data-theme="dark"] .home-mega-deals,
+html[data-theme="dark"] .home-about,
+html[data-theme="dark"] .skincare-split {
+    background: var(--bg-page);
+}
+
+html[data-theme="dark"] .home-section-icon.collections {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--eths-blue-glow);
+}
+
+html[data-theme="dark"] .home-section-icon.popular {
+    background: rgba(251, 191, 36, 0.16);
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .mega-deals-header .mega-title h2,
+html[data-theme="dark"] .mega-deal-title,
+html[data-theme="dark"] .skincare-split-trust strong,
+html[data-theme="dark"] .home-about-panel h2,
+html[data-theme="dark"] .home-about-fact strong,
+html[data-theme="dark"] .home-about-strip-item strong {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .mega-deal-img-wrap,
+html[data-theme="dark"] .skincare-split-media,
+html[data-theme="dark"] .skincare-split-trust {
+    background: var(--bg-elevated);
+}
+
+html[data-theme="dark"] .skincare-split-trust a,
+html[data-theme="dark"] .home-about-panel-inner,
+html[data-theme="dark"] .home-about-strip {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-body);
+}
+
+html[data-theme="dark"] .skincare-split-trust a:hover {
+    background: var(--bg-elevated);
+}
+
+html[data-theme="dark"] .skincare-split-trust i,
+html[data-theme="dark"] .home-about-tag,
+html[data-theme="dark"] .home-about-panel h2 em,
+html[data-theme="dark"] .home-about-strip-item i,
+html[data-theme="dark"] .home-about-cta .btn-ghost {
+    color: var(--eths-blue-glow);
+}
+
+html[data-theme="dark"] .home-about-lead,
+html[data-theme="dark"] .testimonial-text {
+    color: var(--text-body);
+}
+
+html[data-theme="dark"] .home-about-text,
+html[data-theme="dark"] .home-about-fact span,
+html[data-theme="dark"] .home-about-strip-item span {
+    color: var(--text-muted);
+}
+
+html[data-theme="dark"] .home-about-fact {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] .home-about-cta .btn-ghost:hover {
+    background: rgba(56, 189, 248, 0.14);
+}
 </style>
 
 <!-- Banner Slider -->
@@ -1822,6 +1902,8 @@ if ($promoPopupActive === '1' && $promoPopupImage):
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes scaleIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (max-width: 768px) { .promo-popup-content { max-width: 95%; width: 95%; } }
+html[data-theme="dark"] .promo-popup-content img { background: var(--card-bg); }
+html[data-theme="dark"] .promo-popup-close { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); }
 </style>
 <script>
 function closePromoPopup() {

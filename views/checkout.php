@@ -25,8 +25,10 @@ if (empty($cartItems)) {
 require_once __DIR__ . '/partials/header.php';
 
 $subtotal = 0;
+$itemQuantity = 0;
 foreach ($cartItems as $item) {
     $subtotal += $item['price'] * $item['quantity'];
+    $itemQuantity += (int)$item['quantity'];
 }
 
 // Calculate discount
@@ -53,10 +55,9 @@ try {
 } catch (Exception $e) {}
 $hasAddresses = !empty($savedAddresses);
 
-// Fetch payment method settings
+// Fetch payment method settings (COD removed — online payment only)
 require_once __DIR__ . '/../dal/SiteSettingsDAL.php';
 $settingsDAL = new SiteSettingsDAL();
-$codEnabled = $settingsDAL->get('payment_cod_enabled', '1') === '1';
 $cardEnabled = $settingsDAL->get('payment_card_enabled', '1') === '1';
 $onlinePaymentEnabled = $cardEnabled && !empty(ezymart_payment_available_gateways());
 
@@ -75,7 +76,7 @@ $shippingDAL = new ShippingRatesDAL();
 $shippingCountries = $shippingDAL->getEnabledCountries();
 $shippingFeeMap = $shippingDAL->getFeeMapForCheckout();
 $defaultCountry = ShippingRatesDAL::SRI_LANKA_CODE;
-$deliveryFee = $shippingDAL->calculateFee($defaultCountry, $subtotal);
+$deliveryFee = $shippingDAL->calculateFee($defaultCountry, $subtotal, $itemQuantity);
 $total = $subtotal - $discount + $deliveryFee;
 
 $checkoutError = $_SESSION['checkout_error'] ?? '';
@@ -254,6 +255,26 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
 .checkout-addr-phone i { font-size: 10px; }
 .checkout-new-addr-trigger .checkout-addr-label i { color: var(--purple-primary, #119655); }
 .checkout-new-address-form { margin-top: 16px; padding-top: 16px; border-top: 1px solid #DCF5E9; }
+
+html[data-theme="dark"] .checkout-section { background: var(--bg-page); }
+html[data-theme="dark"] .checkout-form-section,
+html[data-theme="dark"] .checkout-summary,
+html[data-theme="dark"] .checkout-address-card { background: var(--card-bg); border-color: var(--border-color); }
+html[data-theme="dark"] .checkout-address-card.selected { background: rgba(56, 189, 248, 0.08); border-color: var(--eths-blue-glow); }
+html[data-theme="dark"] .checkout-input-wrap { background: var(--input-bg); border-color: var(--border-color); }
+html[data-theme="dark"] .checkout-input-wrap:focus-within { background: var(--bg-surface); color: var(--eths-blue-glow); }
+html[data-theme="dark"] .checkout-form-group label,
+html[data-theme="dark"] .checkout-item-info h4,
+html[data-theme="dark"] .checkout-addr-label strong,
+html[data-theme="dark"] .checkout-input-wrap input,
+html[data-theme="dark"] .checkout-input-wrap select,
+html[data-theme="dark"] .checkout-input-wrap textarea { color: var(--text-primary); }
+html[data-theme="dark"] .checkout-total-row span,
+html[data-theme="dark"] .checkout-addr-text,
+html[data-theme="dark"] .checkout-addr-phone { color: var(--text-muted); }
+html[data-theme="dark"] .checkout-total-row.discount strong { color: var(--eths-green-glow); }
+html[data-theme="dark"] .btn-whatsapp-order { background: var(--bg-elevated); border-color: var(--border-color); }
+html[data-theme="dark"] .checkout-new-address-form { border-color: var(--border-subtle); }
 </style>
 
 <!-- Breadcrumb -->
@@ -330,7 +351,7 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                                     <?php endforeach; ?>
                                 </select>
                             </div>
-                            <p class="checkout-country-note" id="shippingCountryNote">Sri Lanka orders may qualify for free delivery above the store threshold.</p>
+                            <p class="checkout-country-note" id="shippingCountryNote">Shipping is charged per item. Sri Lanka orders may qualify for free delivery above the store threshold.</p>
                         </div>
 
                         <!-- Address Selection -->
@@ -367,7 +388,7 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                                             <i class="fas fa-plus-circle"></i>
                                             <strong>Use a new address</strong>
                                         </div>
-                                        <p class="checkout-addr-text" style="color:#6b7099;">Enter a different delivery address</p>
+                                        <p class="checkout-addr-text">Enter a different delivery address</p>
                                     </div>
                                 </label>
                             </div>
@@ -449,7 +470,7 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                             </div>
 
                             <?php if ($hasAddresses): ?>
-                            <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#555; cursor:pointer; margin-top:8px;">
+                            <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-body, #555); cursor:pointer; margin-top:8px;">
                                 <input type="checkbox" name="save_new_address" value="1" checked style="accent-color:#119655;"> Save this address to my address book
                             </label>
                             <?php endif; ?>
@@ -490,32 +511,8 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                             <h3>Payment Method</h3>
                         </div>
 
-                        <?php $firstEnabled = true; ?>
-
-                        <?php if ($codEnabled): ?>
-                        <label class="payment-option <?php echo $firstEnabled ? 'selected' : ''; ?>" onclick="selectPayment(this)">
-                            <div class="payment-option-icon"><i class="fas fa-money-bill-wave"></i></div>
-                            <div class="payment-option-info">
-                                <strong>Cash on Delivery</strong>
-                                <span>Pay in cash when you receive your order</span>
-                            </div>
-                            <div class="payment-option-radio"></div>
-                            <input type="radio" name="payment_method" value="cod" <?php echo $firstEnabled ? 'checked' : ''; ?> style="display:none;">
-                        </label>
-                        <?php $firstEnabled = false; ?>
-                        <?php else: ?>
-                        <div class="payment-option" style="opacity:0.5; cursor:not-allowed; pointer-events:none;">
-                            <div class="payment-option-icon"><i class="fas fa-money-bill-wave"></i></div>
-                            <div class="payment-option-info">
-                                <strong>Cash on Delivery</strong>
-                                <span style="color:#ef4444;">Currently unavailable</span>
-                            </div>
-                            <div class="payment-option-radio"></div>
-                        </div>
-                        <?php endif; ?>
-
                         <?php if ($onlinePaymentEnabled): ?>
-                        <label class="payment-option <?php echo $firstEnabled ? 'selected' : ''; ?>" onclick="selectPayment(this)">
+                        <label class="payment-option selected" onclick="selectPayment(this)">
                             <div class="payment-option-icon"><i class="fas fa-credit-card"></i></div>
                             <div class="payment-option-info">
                                 <strong>Card Payment</strong>
@@ -526,9 +523,8 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                                 </div>
                             </div>
                             <div class="payment-option-radio"></div>
-                            <input type="radio" name="payment_method" value="card" <?php echo $firstEnabled ? 'checked' : ''; ?> style="display:none;">
+                            <input type="radio" name="payment_method" value="card" checked style="display:none;">
                         </label>
-                        <?php $firstEnabled = false; ?>
                         <?php else: ?>
                         <div class="payment-option" style="opacity:0.5; cursor:not-allowed; pointer-events:none;">
                             <div class="payment-option-icon"><i class="fas fa-credit-card"></i></div>
@@ -538,6 +534,7 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
                             </div>
                             <div class="payment-option-radio"></div>
                         </div>
+                        <input type="hidden" name="payment_method" value="card">
                         <?php endif; ?>
                     </div>
                 </div>
@@ -622,6 +619,7 @@ $slLocationsJson = json_encode(ezymart_sl_locations_for_js(), JSON_UNESCAPED_UNI
 <script>
 var checkoutSubtotal = <?php echo (float)$subtotal; ?>;
 var checkoutDiscount = <?php echo (float)$discount; ?>;
+var checkoutItemQuantity = <?php echo (int)$itemQuantity; ?>;
 var shippingFeeMap = <?php echo json_encode($shippingFeeMap, JSON_UNESCAPED_UNICODE); ?>;
 var slLocations = <?php echo $slLocationsJson; ?>;
 
@@ -672,17 +670,20 @@ function onSlTownChange() {
 
 function calculateShippingFee(countryCode) {
     countryCode = (countryCode || 'LK').toUpperCase();
+    var qty = Math.max(1, parseInt(checkoutItemQuantity, 10) || 1);
+    var unitFee = 0;
     if (countryCode === 'LK') {
         var lk = shippingFeeMap.LK || { fee: 0, free_threshold: 0 };
         if (lk.free_threshold > 0 && checkoutSubtotal >= lk.free_threshold) {
             return 0;
         }
-        return parseInt(lk.fee, 10) || 0;
+        unitFee = parseInt(lk.fee, 10) || 0;
+    } else if (shippingFeeMap[countryCode]) {
+        unitFee = parseInt(shippingFeeMap[countryCode].fee, 10) || 0;
+    } else {
+        unitFee = parseInt((shippingFeeMap._rest || {}).fee, 10) || 0;
     }
-    if (shippingFeeMap[countryCode]) {
-        return parseInt(shippingFeeMap[countryCode].fee, 10) || 0;
-    }
-    return parseInt((shippingFeeMap._rest || {}).fee, 10) || 0;
+    return unitFee * qty;
 }
 
 function updateCheckoutTotals(fee) {
@@ -753,12 +754,12 @@ function onShippingCountryChange() {
     var desc = document.getElementById('deliveryMethodDesc');
 
     if (isSl) {
-        note.textContent = 'Sri Lanka orders may qualify for free delivery above the store threshold.';
+        note.textContent = 'Shipping is charged per item. Sri Lanka orders may qualify for free delivery above the store threshold.';
         title.textContent = 'Standard Delivery';
         desc.textContent = 'Delivered within 1 - 3 working days within Sri Lanka';
     } else {
         var label = (shippingFeeMap[country] && shippingFeeMap[country].label) ? shippingFeeMap[country].label.trim() : 'International';
-        note.textContent = 'International shipping fee applies for ' + label + '.';
+        note.textContent = 'International shipping is charged per item for ' + label + '.';
         title.textContent = 'International Shipping';
         desc.textContent = 'Worldwide delivery to your selected country';
     }

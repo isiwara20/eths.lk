@@ -1028,6 +1028,156 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
     .product-thumbnails { max-width: min(86vw, 400px); gap: 6px; }
     .thumb { width: 44px; height: 44px; min-width: 44px; }
 }
+
+/* Dark mode overrides */
+html[data-theme="dark"] .product-page-breadcrumb {
+    background: var(--bg-surface);
+    border-color: var(--border-subtle);
+    color: var(--text-muted);
+}
+html[data-theme="dark"] .product-page-breadcrumb a,
+html[data-theme="dark"] .product-page-breadcrumb a:hover {
+    color: var(--text-body);
+}
+html[data-theme="dark"] .product-section {
+    background: var(--bg-page);
+    color: var(--text-body);
+}
+html[data-theme="dark"] .product-image-wrap,
+html[data-theme="dark"] .product-share,
+html[data-theme="dark"] .feature-item,
+html[data-theme="dark"] .trust-badges,
+html[data-theme="dark"] .review-summary,
+html[data-theme="dark"] .login-to-review,
+html[data-theme="dark"] .author-section,
+html[data-theme="dark"] .related-card-img,
+html[data-theme="dark"] .related-card-img .placeholder {
+    background: var(--bg-elevated);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .thumb img {
+    background: var(--bg-surface);
+}
+html[data-theme="dark"] .thumb {
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .thumb.active {
+    border-color: var(--eths-blue-glow);
+}
+html[data-theme="dark"] .product-title,
+html[data-theme="dark"] .product-author span,
+html[data-theme="dark"] .product-rating .rating-text strong,
+html[data-theme="dark"] .product-price,
+html[data-theme="dark"] .product-share-label,
+html[data-theme="dark"] .product-variation-label,
+html[data-theme="dark"] .stock-status.low-stock,
+html[data-theme="dark"] .restock-notify__title,
+html[data-theme="dark"] .restock-notify__field label,
+html[data-theme="dark"] .restock-notify__waiting-title,
+html[data-theme="dark"] .restock-notify__waiting-row strong,
+html[data-theme="dark"] .quantity-label,
+html[data-theme="dark"] .sidebar-widget h3,
+html[data-theme="dark"] .tab-btn.active,
+html[data-theme="dark"] .tab-btn:hover,
+html[data-theme="dark"] .avg-number,
+html[data-theme="dark"] .reviewer-info strong,
+html[data-theme="dark"] .add-review-form h4,
+html[data-theme="dark"] .rating-input > label,
+html[data-theme="dark"] .review-textarea label,
+html[data-theme="dark"] .login-to-review a,
+html[data-theme="dark"] .author-details h4,
+html[data-theme="dark"] .author-link,
+html[data-theme="dark"] .author-stat-item strong,
+html[data-theme="dark"] .related-header h2,
+html[data-theme="dark"] .related-view-all,
+html[data-theme="dark"] .related-card-body h4,
+html[data-theme="dark"] .related-card-body .related-price {
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .product-rating .rating-text,
+html[data-theme="dark"] .product-variation-selected,
+html[data-theme="dark"] .product-short-desc,
+html[data-theme="dark"] .restock-notify__desc,
+html[data-theme="dark"] .restock-notify__waiting-text,
+html[data-theme="dark"] .feature-item span,
+html[data-theme="dark"] .trust-badge span,
+html[data-theme="dark"] .category-list li a,
+html[data-theme="dark"] .tab-content p,
+html[data-theme="dark"] .review-comment,
+html[data-theme="dark"] .login-to-review p,
+html[data-theme="dark"] .author-role,
+html[data-theme="dark"] .author-exp {
+    color: var(--text-body);
+}
+html[data-theme="dark"] .product-variation-btn,
+html[data-theme="dark"] .product-wishlist-btn,
+html[data-theme="dark"] .sidebar-widget,
+html[data-theme="dark"] .product-tabs,
+html[data-theme="dark"] .review-item,
+html[data-theme="dark"] .add-review-form,
+html[data-theme="dark"] .related-card,
+html[data-theme="dark"] .restock-notify__waiting-details,
+html[data-theme="dark"] .restock-notify__back-btn,
+html[data-theme="dark"] .author-stat-icon {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-body);
+}
+html[data-theme="dark"] .tabs-header {
+    background: var(--bg-elevated);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .tab-btn {
+    color: var(--text-muted);
+}
+html[data-theme="dark"] .tab-btn.active {
+    background: var(--card-bg);
+}
+html[data-theme="dark"] .feature-item:hover,
+html[data-theme="dark"] .trust-badge:hover {
+    background: var(--bg-surface);
+}
+html[data-theme="dark"] .feature-item i,
+html[data-theme="dark"] .product-variation-hint,
+html[data-theme="dark"] .restock-notify__title i,
+html[data-theme="dark"] .restock-notify__back-btn,
+html[data-theme="dark"] .stock-status.in-stock {
+    color: var(--eths-green-glow);
+}
+html[data-theme="dark"] .trust-badge i,
+html[data-theme="dark"] .author-stat-icon {
+    color: var(--eths-blue-glow);
+}
+html[data-theme="dark"] .qty-btn {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .qty-input,
+html[data-theme="dark"] .restock-notify__field input,
+html[data-theme="dark"] .review-textarea textarea {
+    background: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .restock-notify,
+html[data-theme="dark"] .restock-notify.is-waiting {
+    background: var(--bg-elevated);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .category-list li a:hover,
+html[data-theme="dark"] .category-list li a.active {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--eths-blue-glow);
+}
+html[data-theme="dark"] .product-wishlist-btn.is-active {
+    background: rgba(239, 68, 68, 0.16);
+    color: #FCA5A5;
+}
+html[data-theme="dark"] .product-sticky-actions {
+    background: var(--bg-surface);
+    border-color: var(--border-color);
+}
 </style>
 
 <!-- Breadcrumb -->
@@ -1104,7 +1254,7 @@ $productShareMessage = $product['name'] . ' — ' . $productSharePrice . ' ' . $
                     <p class="product-author">By <span><?php echo htmlspecialchars($product['author']); ?></span></p>
                 </div>
                 <?php if (!empty($product['warranty_period'])): ?>
-                <p style="font-size:13px;color:#0E141B;margin:0 0 12px;display:flex;align-items:center;gap:8px;">
+                <p style="font-size:13px;color:var(--text-primary, #0E141B);margin:0 0 12px;display:flex;align-items:center;gap:8px;">
                     <i class="fas fa-shield-alt"></i>
                     <strong><?php echo htmlspecialchars(ezymart_warranty_period_label($product['warranty_period'])); ?></strong> warranty included
                 </p>

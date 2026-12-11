@@ -15,7 +15,7 @@ $message = '';
 $gatewayLabels = ezymart_payment_gateway_labels();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $settingsDAL->set('payment_cod_enabled', isset($_POST['cod_enabled']) ? '1' : '0');
+    $settingsDAL->set('payment_cod_enabled', '0');
     $settingsDAL->set('payment_card_enabled', isset($_POST['card_enabled']) ? '1' : '0');
     $settingsDAL->set('payment_card_gateway', trim($_POST['payment_card_gateway'] ?? 'directpay'));
 
@@ -55,7 +55,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $settings = ezymart_payment_settings(true);
-$codEnabled = $settings['cod_enabled'] ? '1' : '0';
 $cardEnabled = $settings['card_enabled'] ? '1' : '0';
 $activeGateway = $settings['active_gateway'];
 $g = $settings['gateways'];
@@ -133,18 +132,14 @@ $inputStyle = 'width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border
                 <?php endif; ?>
 
                 <form method="POST">
-                    <div class="payment-card">
+                    <div class="payment-card" style="opacity:0.72;">
                         <div class="payment-card-left">
                             <div class="payment-card-icon cod"><i class="fas fa-money-bill-wave"></i></div>
                             <div class="payment-card-info">
-                                <h3>Cash on Delivery <span class="payment-status <?php echo $codEnabled === '1' ? 'enabled' : 'disabled'; ?>"><?php echo $codEnabled === '1' ? 'Active' : 'Disabled'; ?></span></h3>
-                                <p>Customers pay in cash when they receive their order</p>
+                                <h3>Cash on Delivery <span class="payment-status disabled">Removed</span></h3>
+                                <p>Cash on Delivery is no longer offered. Online card payment is required at checkout.</p>
                             </div>
                         </div>
-                        <label class="toggle-switch">
-                            <input type="checkbox" name="cod_enabled" <?php echo $codEnabled === '1' ? 'checked' : ''; ?>>
-                            <span class="toggle-slider"></span>
-                        </label>
                     </div>
 
                     <div class="payment-card">

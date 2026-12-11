@@ -299,7 +299,7 @@ function generateBotResponse($message, $chatDAL, $conversationId) {
         $response['last_id'] = $msgId;
         
     } elseif (containsAny($msgLower, ['payment', 'pay', 'card', 'cash on delivery', 'cod'])) {
-        $response['message'] = "We accept Card payments (Visa/Mastercard) and Cash on Delivery. All online payments are securely processed.";
+        $response['message'] = "We accept secure online card payments (Visa/Mastercard via our payment gateways). Cash on Delivery is not available.";
         $response['quick_replies'] = ['Browse Products', 'Contact Human'];
         $msgId = $chatDAL->addMessage($conversationId, 'bot', $response['message'], 'quick_replies', ['quick_replies' => $response['quick_replies']]);
         $response['last_id'] = $msgId;

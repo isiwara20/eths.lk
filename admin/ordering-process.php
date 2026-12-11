@@ -147,7 +147,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
                             <div class="ordering-card-icon order"><i class="fas fa-shopping-bag"></i></div>
                             <div class="ordering-card-info">
                                 <h3>Place Order <span class="status-badge <?php echo $placeOrderEnabled === '1' ? 'enabled' : 'disabled'; ?>"><?php echo $placeOrderEnabled === '1' ? 'Active' : 'Disabled'; ?></span></h3>
-                                <p>Standard order placement through the website. Customers fill in delivery details and submit the order directly. Supports Cash on Delivery and Card Payment.</p>
+                                <p>Standard order placement through the website. Customers fill in delivery details and submit the order directly. Supports Card Payment.</p>
                             </div>
                         </div>
                         <label class="toggle-switch">
@@ -175,13 +175,13 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
                         <h3 style="font-size:15px; font-weight:700; color:#0E141B; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
                             <i class="fas fa-truck" style="color:#119655;"></i> Sri Lanka Delivery
                         </h3>
-                        <p style="font-size:12px; color:#6b7099; margin-bottom:20px;">Local delivery charges for orders shipped within Sri Lanka.</p>
+                        <p style="font-size:12px; color:#6b7099; margin-bottom:20px;">Local delivery charges for orders shipped within Sri Lanka. The fee below is charged per item quantity.</p>
                         
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
                             <div>
-                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Delivery Fee (LKR)</label>
+                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Delivery Fee per Item (LKR)</label>
                                 <input type="number" name="delivery_fee" value="<?php echo htmlspecialchars($deliveryFee); ?>" min="0" step="1" style="width:100%; padding:11px 14px; border:1.5px solid #e4e8f0; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; outline:none;" required>
-                                <p style="font-size:11px; color:#6b7099; margin-top:4px;">Charged when order is below the free delivery threshold</p>
+                                <p style="font-size:11px; color:#6b7099; margin-top:4px;">Multiplied by total item quantity when below free delivery threshold</p>
                             </div>
                             <div>
                                 <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Free Delivery Above (LKR)</label>
@@ -194,7 +194,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
                     <!-- International Shipping Rates -->
                     <div class="shipping-rates-card">
                         <h3><i class="fas fa-globe-americas" style="color:#119655;"></i> International Shipping Rates</h3>
-                        <p class="card-desc">Set delivery charges per country for worldwide orders. Customers select their country at checkout and the matching fee is applied automatically.</p>
+                        <p class="card-desc">Set delivery charges per country for worldwide orders. Each fee is charged per item quantity. Customers select their country at checkout and the matching total is applied automatically.</p>
 
                         <div class="shipping-rates-wrap">
                             <table class="shipping-rates-table">
@@ -203,7 +203,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
                                         <th class="col-flag">Flag</th>
                                         <th>Country</th>
                                         <th class="col-code">Code</th>
-                                        <th class="col-fee">Fee (LKR)</th>
+                                        <th class="col-fee">Fee / Item (LKR)</th>
                                         <th class="col-enabled">Active</th>
                                         <th class="col-remove"></th>
                                     </tr>
@@ -226,7 +226,7 @@ $restOfWorldFee = $shippingConfig['rest_of_world'];
 
                         <div class="rest-of-world-row">
                             <div>
-                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Rest of World Fee (LKR)</label>
+                                <label style="display:block; font-size:12px; font-weight:600; color:#333; margin-bottom:6px;">Rest of World Fee / Item (LKR)</label>
                                 <p style="font-size:11px; color:#6b7099; margin:0;">Applied when the customer's country is not Sri Lanka and not in the list above.</p>
                             </div>
                             <div>

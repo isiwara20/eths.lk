@@ -40,6 +40,33 @@ require_once __DIR__ . '/views/partials/header.php';
 .btn-whatsapp-open { background: #25d366; color: #fff; }
 .btn-whatsapp-open:hover { background: #1da851; color: #fff; }
 .success-card .wa-hint { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px 16px; margin-bottom: 22px; font-size: 13px; color: #166534; line-height: 1.6; }
+
+html[data-theme="dark"] .success-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .success-card h1,
+html[data-theme="dark"] .success-card .order-num strong {
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .success-card p,
+html[data-theme="dark"] .success-card .order-num {
+    color: var(--text-muted);
+}
+html[data-theme="dark"] .success-icon {
+    background: rgba(16, 185, 129, 0.16);
+    color: var(--eths-green-glow);
+}
+html[data-theme="dark"] .btn-orders {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .success-card .wa-hint {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(52, 211, 153, 0.28);
+    color: #6EE7B7;
+}
 </style>
 
 <section class="success-page">

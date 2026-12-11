@@ -107,9 +107,25 @@ class ShippingRatesDAL {
     }
 
     /**
-     * Calculate delivery fee for a country and cart subtotal.
+     * Calculate delivery fee for a country, cart subtotal, and item quantity.
+     * Base fee is charged per item (quantity). Sri Lanka free-delivery threshold still applies.
      */
-    public function calculateFee(string $countryCode, float $subtotal): int {
+    public function calculateFee(string $countryCode, float $subtotal, int $quantity = 1): int {
+        $countryCode = strtoupper(trim($countryCode ?: self::SRI_LANKA_CODE));
+        $quantity = max(1, $quantity);
+        $unitFee = $this->getUnitFee($countryCode, $subtotal);
+
+        if ($unitFee === 0) {
+            return 0;
+        }
+
+        return $unitFee * $quantity;
+    }
+
+    /**
+     * Per-item shipping fee before quantity multiplication.
+     */
+    public function getUnitFee(string $countryCode, float $subtotal = 0): int {
         $countryCode = strtoupper(trim($countryCode ?: self::SRI_LANKA_CODE));
 
         if ($countryCode === self::SRI_LANKA_CODE) {
@@ -138,8 +154,13 @@ class ShippingRatesDAL {
                 'fee' => (int)$this->settings->get('delivery_fee', '250'),
                 'free_threshold' => (int)$this->settings->get('free_delivery_threshold', '2500'),
                 'label' => 'Sri Lanka',
+                'per_item' => true,
             ],
-            '_rest' => ['fee' => (int)$config['rest_of_world'], 'label' => 'Rest of World'],
+            '_rest' => [
+                'fee' => (int)$config['rest_of_world'],
+                'label' => 'Rest of World',
+                'per_item' => true,
+            ],
         ];
 
         foreach ($config['countries'] as $row) {
@@ -149,6 +170,7 @@ class ShippingRatesDAL {
             $map[$row['code']] = [
                 'fee' => (int)$row['fee'],
                 'label' => trim(($row['flag'] ?? '') . ' ' . $row['name']),
+                'per_item' => true,
             ];
         }
 

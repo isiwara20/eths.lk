@@ -109,6 +109,10 @@ class Database {
     }
 
     private function portAcceptsConnections(string $port): bool {
+        // Some hosts disable fsockopen. Skip the probe and let PDO connect.
+        if (!function_exists('fsockopen')) {
+            return true;
+        }
         $errno = 0;
         $errstr = '';
         $socket = @fsockopen($this->host, (int)$port, $errno, $errstr, 0.2);

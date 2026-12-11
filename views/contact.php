@@ -852,6 +852,83 @@ a.lumak-contact-quick-item {
     .lumak-contact-cta-btns { flex-direction: column; align-items: stretch; }
     .lumak-contact-cta-btn { justify-content: center; }
 }
+
+/* Dark mode overrides */
+html[data-theme="dark"] .lumak-contact-quick,
+html[data-theme="dark"] .lumak-contact-info-card,
+html[data-theme="dark"] .lumak-contact-form-card,
+html[data-theme="dark"] .lumak-contact-success-modal,
+html[data-theme="dark"] .lumak-contact-help-card,
+html[data-theme="dark"] .lumak-contact-map-wrap {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-body);
+}
+html[data-theme="dark"] .lumak-contact-body {
+    background: var(--bg-page);
+}
+html[data-theme="dark"] .lumak-contact-quick-item {
+    border-color: var(--border-subtle);
+}
+html[data-theme="dark"] .lumak-contact-quick-item:hover,
+html[data-theme="dark"] .lumak-contact-help-card:hover {
+    background: var(--bg-elevated);
+}
+html[data-theme="dark"] .lumak-contact-quick-item strong,
+html[data-theme="dark"] .lumak-contact-info-content h3,
+html[data-theme="dark"] .lumak-contact-form .form-group label,
+html[data-theme="dark"] .lumak-contact-section-head h2,
+html[data-theme="dark"] .lumak-contact-help-card strong,
+html[data-theme="dark"] .lumak-contact-map-footer h4 {
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .lumak-contact-quick-item span,
+html[data-theme="dark"] .lumak-contact-info-content p,
+html[data-theme="dark"] .lumak-contact-success-note,
+html[data-theme="dark"] .lumak-contact-section-head p,
+html[data-theme="dark"] .lumak-contact-help-card span,
+html[data-theme="dark"] .lumak-contact-map-footer p {
+    color: var(--text-body);
+}
+html[data-theme="dark"] .lumak-contact-info-content a,
+html[data-theme="dark"] .lumak-contact-help-card i,
+html[data-theme="dark"] .lumak-contact-map-footer a {
+    color: var(--eths-green-glow);
+}
+html[data-theme="dark"] .lumak-contact-form .form-group input,
+html[data-theme="dark"] .lumak-contact-form .form-group textarea,
+html[data-theme="dark"] .lumak-contact-form .form-group select {
+    background: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .lumak-contact-form .form-group select option {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .lumak-contact-form .form-group input:focus,
+html[data-theme="dark"] .lumak-contact-form .form-group textarea:focus,
+html[data-theme="dark"] .lumak-contact-form .form-group select:focus {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .lumak-contact-ref-no {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .lumak-contact-map-footer > i {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--eths-green-glow);
+}
+html[data-theme="dark"] .lumak-contact-cta-btn.primary {
+    background: var(--bg-surface);
+    color: var(--eths-green-glow);
+    border: 1px solid var(--border-color);
+}
+html[data-theme="dark"] .lumak-contact-cta-btn.primary:hover {
+    color: var(--text-primary);
+}
 </style>
 
 <!-- Hero -->

@@ -717,6 +717,74 @@ $aboutBannerUrl = asset_image_url('assets/images/about-hero.jpg');
     .lumak-about-cta-btns { flex-direction: column; align-items: stretch; }
     .lumak-about-cta-btn { justify-content: center; }
 }
+
+/* Dark mode overrides */
+html[data-theme="dark"] .lumak-about-stats,
+html[data-theme="dark"] .lumak-about-story-frame,
+html[data-theme="dark"] .ez-director-card,
+html[data-theme="dark"] .lumak-about-pillar,
+html[data-theme="dark"] .lumak-about-value,
+html[data-theme="dark"] .lumak-about-collection,
+html[data-theme="dark"] .lumak-about-contact-item {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-body);
+}
+html[data-theme="dark"] .lumak-about-body {
+    background: var(--bg-page);
+}
+html[data-theme="dark"] .lumak-about-stat {
+    border-color: var(--border-subtle);
+}
+html[data-theme="dark"] .lumak-about-stat strong,
+html[data-theme="dark"] .lumak-about-eyebrow,
+html[data-theme="dark"] .ez-director-label,
+html[data-theme="dark"] .ez-director-meta strong,
+html[data-theme="dark"] .lumak-about-contact-item > i,
+html[data-theme="dark"] .lumak-about-contact-item a:hover {
+    color: var(--eths-blue-glow);
+}
+html[data-theme="dark"] .lumak-about-story-text h2,
+html[data-theme="dark"] .ez-director-head h2,
+html[data-theme="dark"] .ez-director-footer-text strong,
+html[data-theme="dark"] .lumak-about-pillar h3,
+html[data-theme="dark"] .lumak-about-section-head h2,
+html[data-theme="dark"] .lumak-about-value h4,
+html[data-theme="dark"] .lumak-about-contact-item strong {
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .lumak-about-story-text p,
+html[data-theme="dark"] .ez-director-message blockquote p,
+html[data-theme="dark"] .lumak-about-pillar p,
+html[data-theme="dark"] .lumak-about-section-head p,
+html[data-theme="dark"] .lumak-about-value p,
+html[data-theme="dark"] .lumak-about-collection span,
+html[data-theme="dark"] .lumak-about-contact-item span,
+html[data-theme="dark"] .lumak-about-contact-item a {
+    color: var(--text-body);
+}
+html[data-theme="dark"] .lumak-about-stat span,
+html[data-theme="dark"] .ez-director-meta,
+html[data-theme="dark"] .ez-director-footer-text {
+    color: var(--text-muted);
+}
+html[data-theme="dark"] .lumak-about-value > i,
+html[data-theme="dark"] .lumak-about-collection i {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--eths-blue-glow);
+}
+html[data-theme="dark"] .lumak-about-collection:hover {
+    background: var(--bg-elevated);
+    color: var(--eths-blue-glow);
+}
+html[data-theme="dark"] .lumak-about-cta-btn.primary {
+    background: var(--bg-surface);
+    color: var(--eths-blue-glow);
+    border: 1px solid var(--border-color);
+}
+html[data-theme="dark"] .lumak-about-cta-btn.primary:hover {
+    color: var(--text-primary);
+}
 </style>
 
 <!-- Hero -->

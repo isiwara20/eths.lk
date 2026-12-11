@@ -472,6 +472,73 @@ require_once __DIR__ . '/views/partials/header.php';
     .status-timeline::before { top: 16px; left: 20px; right: 20px; }
     .status-timeline::after { top: 16px; left: 20px; }
 }
+
+/* Dark mode overrides */
+html[data-theme="dark"] .track-section { background: var(--bg-page); }
+html[data-theme="dark"] .track-search,
+html[data-theme="dark"] .track-result,
+html[data-theme="dark"] .track-item,
+html[data-theme="dark"] .track-info-state,
+html[data-theme="dark"] .track-testimonial,
+html[data-theme="dark"] .track-not-found {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-body);
+}
+html[data-theme="dark"] .track-search-form input,
+html[data-theme="dark"] .track-testimonial textarea {
+    background: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .track-search-form input:focus,
+html[data-theme="dark"] .track-testimonial textarea:focus {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .track-order-header h2,
+html[data-theme="dark"] .timeline-step.active .timeline-label,
+html[data-theme="dark"] .track-detail-card p strong,
+html[data-theme="dark"] .track-items h3,
+html[data-theme="dark"] .track-item-info h4,
+html[data-theme="dark"] .track-item-price,
+html[data-theme="dark"] .track-info-state h3,
+html[data-theme="dark"] .track-testimonial h3,
+html[data-theme="dark"] .track-testimonial label,
+html[data-theme="dark"] .track-not-found h3 {
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .track-detail-card p,
+html[data-theme="dark"] .track-info-step span,
+html[data-theme="dark"] .track-info-state p,
+html[data-theme="dark"] .track-not-found p {
+    color: var(--text-body);
+}
+html[data-theme="dark"] .track-detail-card,
+html[data-theme="dark"] .track-item-img,
+html[data-theme="dark"] .timeline-dot {
+    background: var(--bg-elevated);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .track-item:hover { background: var(--bg-elevated); }
+html[data-theme="dark"] .track-order-header .order-date {
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--eths-green-glow);
+}
+html[data-theme="dark"] .track-detail-card h4,
+html[data-theme="dark"] .track-help-link,
+html[data-theme="dark"] .track-testimonial h3 i,
+html[data-theme="dark"] .track-info-icon i {
+    color: var(--eths-green-glow);
+}
+html[data-theme="dark"] .track-info-icon,
+html[data-theme="dark"] .track-info-step-icon.purple,
+html[data-theme="dark"] .track-info-step-icon.violet,
+html[data-theme="dark"] .track-info-step-icon.lavender {
+    background: var(--bg-elevated);
+    color: var(--eths-blue-glow);
+}
+html[data-theme="dark"] .status-timeline::before { background: var(--border-color); }
 </style>
 
 <!-- Breadcrumb -->
@@ -574,7 +641,7 @@ require_once __DIR__ . '/views/partials/header.php';
                 </div>
 
                 <?php if ($isCancelled): ?>
-                <div style="text-align:center; background:#fef2f2; padding:14px; border-radius:10px; margin-bottom:20px;">
+                <div style="text-align:center; background:rgba(239,68,68,0.12); padding:14px; border-radius:10px; margin-bottom:20px;">
                     <p style="color:#ef4444; font-size:13px; font-weight:600;"><i class="fas fa-times-circle"></i> This order has been cancelled.</p>
                 </div>
                 <?php endif; ?>

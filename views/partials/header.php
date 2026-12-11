@@ -26,6 +26,20 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+    (function () {
+        try {
+            var stored = localStorage.getItem('eths-theme');
+            var theme = (stored === 'light' || stored === 'dark')
+                ? stored
+                : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    })();
+    </script>
     <title><?php echo $pageTitle ?? SITE_NAME . ' - ' . STORE_TAGLINE; ?></title>
     <link rel="icon" href="<?php echo BASE_URL; ?>assets/images/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="<?php echo BASE_URL; ?>assets/images/favicon.png" type="image/png" sizes="64x64">
@@ -71,10 +85,44 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
     
     <!-- Critical CSS inline for above-the-fold content -->
     <style>
-        html{scrollbar-gutter:stable}
-        body{margin:0;padding:0;font-family:'Poppins',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;background:#fff;line-height:1.6}
+        html{scrollbar-gutter:stable;color-scheme:light}
+        html[data-theme="dark"]{color-scheme:dark}
+        body{margin:0;padding:0;font-family:'Poppins',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;background:#fff;color:#333;line-height:1.6}
+        html[data-theme="dark"] body{background:#0B1014;color:#E5EAF0}
         #page-wrapper{background:#fff}
+        html[data-theme="dark"] #page-wrapper{background:#0B1014}
         #site-chrome{--lumak-topbar-real:38px;--lumak-topbar-h:var(--lumak-topbar-real);--lumak-navbar-h:65px;--lumak-catnav-h:42px;--lumak-header-total-h:calc(var(--lumak-topbar-h) + var(--lumak-navbar-h) + var(--lumak-catnav-h));position:sticky;top:0;z-index:1000;width:100%;background:#fff;box-shadow:0 2px 12px rgba(7, 11, 14,0.12)}
+        html[data-theme="dark"] #site-chrome{background:#111820;box-shadow:0 2px 16px rgba(0,0,0,0.45)}
+        html[data-theme="dark"] .navbar{background:#111820}
+        html[data-theme="dark"] .search-bar{background:#0B1014;border-color:#2A3644}
+        html[data-theme="dark"] .search-bar input{color:#E5EAF0}
+        html[data-theme="dark"] .nav-action-item{color:#E5EAF0}
+        html[data-theme="dark"] .nav-action-icon{background:#1A2430;border-color:#2A3644;color:#38BDF8}
+        html[data-theme="dark"] .nav-action-label{color:#E5EAF0}
+        html[data-theme="dark"] .nav-action-sub{color:#94A3B8}
+        html[data-theme="dark"] .mobile-header-cart{background:#1A2430;color:#38BDF8}
+        html[data-theme="dark"] .mobile-menu-btn{color:#38BDF8}
+        html[data-theme="dark"] .header-hotline .hotline-label{color:#94A3B8}
+        html[data-theme="dark"] .store-phone-link:hover{color:#E5EAF0}
+        html[data-theme="dark"] .search-suggestions{background:#111820;border-color:#2A3644}
+        html[data-theme="dark"] .search-suggestion-item{color:#D1D9E0}
+        html[data-theme="dark"] .search-suggestion-item:hover{background:#151B22}
+        html[data-theme="dark"] .search-suggestion-img{background:#151B22;border-color:#2A3644}
+        html[data-theme="dark"] .search-suggestion-name{color:#E8EEF2}
+        html[data-theme="dark"] .search-suggestion-meta{color:#94A3B8}
+        html[data-theme="dark"] .search-no-results p{color:#94A3B8}
+        html[data-theme="dark"] .lang-dropdown,html[data-theme="dark"] .currency-dropdown{background:#111820;border-color:#2A3644}
+        html[data-theme="dark"] .lang-dropdown a,html[data-theme="dark"] .currency-dropdown a{color:#D1D9E0!important}
+        .theme-toggle{appearance:none;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);border-radius:999px;padding:0;width:46px;height:24px;cursor:pointer;position:relative;flex-shrink:0;display:inline-flex;align-items:center;vertical-align:middle;transition:background .2s,border-color .2s}
+        .theme-toggle:hover{background:rgba(255,255,255,0.14);border-color:rgba(56,189,248,0.45)}
+        .theme-toggle:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+        .theme-toggle-track{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 6px;box-sizing:border-box}
+        .theme-toggle-track i{font-size:9px;line-height:1;z-index:1;pointer-events:none}
+        .theme-toggle-track .fa-sun{color:#FBBF24}
+        .theme-toggle-track .fa-moon{color:#93C5FD}
+        .theme-toggle-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.4,0,.2,1);z-index:2}
+        html[data-theme="dark"] .theme-toggle-thumb{transform:translateX(22px);background:#0E141B}
+        html[data-theme="dark"] .theme-toggle{background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35)}
         #main-content{overflow-x:clip}
         .top-bar-slot{height:var(--lumak-topbar-real);overflow:visible;transition:height .26s cubic-bezier(.4,0,.2,1);will-change:height}
         #site-chrome.is-scrolled .top-bar-slot{height:0;overflow:hidden}
@@ -151,7 +199,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
             .top-bar-right{width:100%;justify-content:space-between;gap:12px}
             .top-bar-quick-links{display:flex;align-items:center;gap:14px;flex-shrink:0}
             .top-bar-track-link{font-size:11px;white-space:nowrap}
-            .top-bar-utils{display:flex;align-items:center;margin-left:auto}
+            .top-bar-utils{display:flex;align-items:center;gap:12px;margin-left:auto}
         }
     </style>
     
@@ -171,7 +219,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
     <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.12/dist/turbo.min.js" defer></script>
 </head>
 <body<?php echo !empty($bodyClass) ? ' class="' . htmlspecialchars($bodyClass) . '"' : ''; ?>>
-    <div id="page-wrapper" style="background:#fff;">
+    <div id="page-wrapper">
     <div id="site-chrome" data-turbo-permanent>
     <!-- Top Bar -->
     <div class="top-bar-slot">
@@ -193,6 +241,13 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
                 <a href="<?php echo BASE_URL; ?>contact.php" class="top-link top-bar-hide-mobile">Help Center</a>
                 <span class="top-bar-divider top-bar-hide-mobile"></span>
                 <div class="top-bar-utils">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark / light mode">
+                    <span class="theme-toggle-track" aria-hidden="true">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                        <span class="theme-toggle-thumb"></span>
+                    </span>
+                </button>
                 <div class="currency-selector" id="currencySelector" onclick="toggleCurrencyMenu(event)">
                     <i class="fas fa-coins"></i>
                     <span id="currentCurrency" class="js-current-currency"><?php echo htmlspecialchars(get_current_currency()); ?></span>
@@ -671,6 +726,25 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
     .currency-dropdown a:hover,
     .currency-dropdown a.active { background: #0D85B8 !important; color: #fff !important; }
 
+    html[data-theme="dark"] .search-suggestions {
+        background: #111820;
+        border-color: #2A3644;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+    html[data-theme="dark"] .search-suggestion-item { color: #D1D9E0; }
+    html[data-theme="dark"] .search-suggestion-item:hover { background: #151B22; }
+    html[data-theme="dark"] .search-suggestion-img { background: #151B22; border-color: #2A3644; }
+    html[data-theme="dark"] .search-suggestion-name { color: #E8EEF2; }
+    html[data-theme="dark"] .search-suggestion-meta,
+    html[data-theme="dark"] .search-no-results p { color: #94A3B8; }
+    html[data-theme="dark"] .lang-dropdown,
+    html[data-theme="dark"] .currency-dropdown {
+        background: #111820;
+        border-color: #2A3644;
+    }
+    html[data-theme="dark"] .lang-dropdown a,
+    html[data-theme="dark"] .currency-dropdown a { color: #D1D9E0 !important; }
+
     @media (max-width: 768px) {
         .top-bar-hide-mobile { display: none !important; }
         .top-bar-right {
@@ -685,7 +759,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
             gap: 14px;
             flex-shrink: 0;
         }
-        .top-bar-utils { display: flex; align-items: center; margin-left: auto; }
+        .top-bar-utils { display: flex; align-items: center; gap: 12px; margin-left: auto; }
         .top-bar-track-link { font-size: 11px; }
     }
 
@@ -694,9 +768,49 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] && (!isset($_SESSION
     body { top: 0 !important; }
     </style>
 
-    <!-- Currency switcher -->
+    <!-- Theme + currency switcher -->
     <script>
     var STORE_CURRENCY = <?php echo json_encode(currency_js_config()); ?>;
+
+    function getEthsTheme() {
+        var theme = document.documentElement.getAttribute('data-theme');
+        return theme === 'dark' ? 'dark' : 'light';
+    }
+
+    function syncThemeToggleUi() {
+        var theme = getEthsTheme();
+        document.querySelectorAll('.theme-toggle').forEach(function(btn) {
+            var isDark = theme === 'dark';
+            btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+        });
+    }
+
+    function setEthsTheme(theme) {
+        theme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+        try { localStorage.setItem('eths-theme', theme); } catch (e) {}
+        syncThemeToggleUi();
+    }
+
+    function toggleEthsTheme(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        setEthsTheme(getEthsTheme() === 'dark' ? 'light' : 'dark');
+    }
+
+    document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.theme-toggle');
+        if (btn) toggleEthsTheme(e);
+    });
+
+    document.addEventListener('DOMContentLoaded', syncThemeToggleUi);
+    document.addEventListener('turbo:load', syncThemeToggleUi);
+    document.addEventListener('turbo:render', syncThemeToggleUi);
 
     function formatStorePrice(amountLkr) {
         var cfg = STORE_CURRENCY;

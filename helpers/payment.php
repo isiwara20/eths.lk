@@ -39,7 +39,7 @@ function ezymart_payment_settings(bool $refresh = false): array
     $fileStage = defined('DIRECTPAY_STAGE') ? DIRECTPAY_STAGE : 'PROD';
 
     $cache = [
-        'cod_enabled' => ($all['payment_cod_enabled'] ?? '1') === '1',
+        'cod_enabled' => false,
         'card_enabled' => ($all['payment_card_enabled'] ?? '1') === '1',
         'active_gateway' => trim($all['payment_card_gateway'] ?? 'directpay'),
         'gateways' => [

@@ -40,8 +40,10 @@ if (empty($cartItems)) {
 
 // Calculate totals
 $subtotal = 0;
+$itemQuantity = 0;
 foreach ($cartItems as $item) {
     $subtotal += $item['price'] * $item['quantity'];
+    $itemQuantity += (int)$item['quantity'];
 }
 
 // Coupon discount
@@ -114,7 +116,7 @@ if ($savedAddressId !== 'new' && !empty($savedAddressId)) {
     }
 }
 
-$deliveryFee = $shippingDAL->calculateFee($shippingCountry, $subtotal);
+$deliveryFee = $shippingDAL->calculateFee($shippingCountry, $subtotal, $itemQuantity);
 $total = $subtotal - $discount + $deliveryFee;
 $pointsToEarn = PointsDAL::calculatePoints($total);
 

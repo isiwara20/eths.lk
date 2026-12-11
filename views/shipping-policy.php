@@ -11,7 +11,7 @@ require_once __DIR__ . '/partials/header.php';
 
             <div class="page-body">
                 <p>This Shipping &amp; Delivery Policy applies to all orders placed on <a href="https://<?php echo STORE_DOMAIN; ?>"><?php echo STORE_DOMAIN; ?></a>, operated by <?php echo STORE_OWNER; ?> (Business Registration: <?php echo STORE_BUSINESS_REG; ?>).</p>
-                <p>We proudly deliver <strong>island wide across Sri Lanka</strong> using <strong>Sri Lanka Post (SL Post COD Service)</strong> and other official postal logistics systems where applicable.</p>
+                <p>We proudly deliver <strong>island wide across Sri Lanka</strong> using <strong>Sri Lanka Post</strong> and other official postal logistics systems where applicable. Shipping fees are charged <strong>per item quantity</strong> unless free delivery applies.</p>
                 <p>By placing an order on <?php echo SITE_NAME; ?>, you agree to the terms outlined below. Please also review our <a href="<?php echo BASE_URL; ?>terms.php">Terms &amp; Conditions</a> and <a href="<?php echo BASE_URL; ?>refund-policy.php">Refund Policy</a>.</p>
 
                 <h2>1. Company Information</h2>
@@ -27,14 +27,13 @@ require_once __DIR__ . '/partials/header.php';
 
                 <h2>2. Delivery Partner (Primary Service)</h2>
                 <p>We primarily use:</p>
-                <h3>Sri Lanka Post (SL Post COD Service)</h3>
-                <p>All Cash on Delivery (COD) shipments are handled through the official <strong>Sri Lanka Post Cash on Delivery system</strong>.</p>
+                <h3>Sri Lanka Post</h3>
+                <p>Shipments are handled through <strong>Sri Lanka Post</strong> and other approved courier partners where applicable. Orders are paid online before dispatch.</p>
                 <p>Features include:</p>
                 <ul>
                     <li>Island wide delivery coverage across Sri Lanka</li>
                     <li>Government postal security and handling standards</li>
                     <li>Reliable tracking through the SL Post network</li>
-                    <li>Cash collection at the delivery point for COD orders</li>
                     <li>Nationwide postal network including rural and remote areas</li>
                 </ul>
                 <p><strong>Tracking:</strong> Each parcel is assigned an <strong>SL Post tracking number (barcode / reference ID)</strong> for status updates once dispatched.</p>
@@ -72,16 +71,14 @@ require_once __DIR__ . '/partials/header.php';
                 </ul>
                 <p><strong>Please note:</strong> Delivery times are estimates only and may vary due to weather conditions, postal delays, public holidays, strikes, high seasonal order volume, or other events outside our control. Estimated times are not guaranteed.</p>
 
-                <h2>6. Cash on Delivery (SL Post COD)</h2>
-                <p>We offer <strong>Cash on Delivery (COD)</strong> through Sri Lanka Post where available.</p>
-                <p><strong>COD rules:</strong></p>
+                <h2>6. Payment &amp; Delivery</h2>
+                <p><strong>Cash on Delivery (COD) is not available.</strong> Orders must be paid online at checkout before dispatch.</p>
+                <p><strong>Delivery requirements:</strong></p>
                 <ul>
-                    <li>Customer pays the order amount when receiving the parcel</li>
-                    <li>Maximum COD value may depend on SL Post policy and order value limits displayed at checkout</li>
                     <li>A valid phone number and complete delivery address are required</li>
                     <li>Customer or an authorised recipient must be available at the delivery location</li>
                 </ul>
-                <p><strong>If the customer is unavailable,</strong> SL Post may:</p>
+                <p><strong>If the customer is unavailable,</strong> the courier or SL Post may:</p>
                 <ul>
                     <li>Retry delivery on a subsequent day</li>
                     <li>Hold the parcel at the nearest post office for collection</li>
@@ -94,16 +91,15 @@ require_once __DIR__ . '/partials/header.php';
                 <h2>8. Delivery Charges</h2>
                 <p>Delivery charges are calculated based on:</p>
                 <ul>
-                    <li>Product weight and package size</li>
-                    <li>Product category</li>
-                    <li>Delivery location within Sri Lanka</li>
-                    <li>SL Post tariff system and applicable courier rates</li>
+                    <li><strong>Item quantity</strong> (shipping fee × total quantity)</li>
+                    <li>Destination country / delivery location</li>
+                    <li>Applicable courier or postal rates shown at checkout</li>
                 </ul>
                 <p>Charges are:</p>
                 <ul>
-                    <li>Displayed at checkout where applicable</li>
-                    <li>May vary for COD orders and remote locations</li>
-                    <li>Subject to SL Post official rates and promotional terms</li>
+                    <li>Displayed at cart and checkout</li>
+                    <li>May vary for international and remote locations</li>
+                    <li>Subject to promotional terms where offered</li>
                 </ul>
                 <p>Free or discounted shipping may be offered during promotions or on qualifying minimum order values, as shown on our website or at checkout.</p>
 
@@ -125,7 +121,7 @@ require_once __DIR__ . '/partials/header.php';
                 <p>Customers must:</p>
                 <ul>
                     <li>Collect parcels from the post office promptly if held for pickup</li>
-                    <li>Provide valid identification when collecting COD parcels</li>
+                    <li>Provide valid identification when collecting parcels from the post office</li>
                     <li>Ensure contact details are correct so delivery agents can reach you</li>
                 </ul>
 
@@ -171,10 +167,10 @@ require_once __DIR__ . '/partials/header.php';
                 </ul>
 
                 <h2>14. Refused Delivery</h2>
-                <p>If a customer refuses to accept a COD parcel without a valid reason:</p>
+                <p>If a customer refuses to accept a parcel without a valid reason:</p>
                 <ul>
                     <li>Return shipping costs may be charged to the customer</li>
-                    <li>Future COD orders may be restricted at our discretion</li>
+                    <li>Future orders may be restricted at our discretion</li>
                     <li>Refunds for refused orders may be subject to deduction of return and handling costs</li>
                 </ul>
 

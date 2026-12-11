@@ -110,6 +110,44 @@ require_once __DIR__ . '/views/partials/header.php';
 @media (max-width: 1100px) { .wishlist-section .profile-layout { grid-template-columns: 200px 1fr; } }
 @media (max-width: 768px) { .wishlist-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .wishlist-card-img { height: 160px; } }
 @media (max-width: 480px) { .wishlist-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .wishlist-card-body { padding: 12px; } .wishlist-card-body h3 { font-size: 12px; } }
+
+/* Dark mode overrides */
+html[data-theme="dark"] .wishlist-header h1,
+html[data-theme="dark"] .wishlist-continue,
+html[data-theme="dark"] .wishlist-card-body h3,
+html[data-theme="dark"] .wishlist-card-body h3 a,
+html[data-theme="dark"] .wishlist-card-body .wl-price,
+html[data-theme="dark"] .wishlist-empty h3 {
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .wishlist-continue:hover,
+html[data-theme="dark"] .wishlist-card-body .wl-category,
+html[data-theme="dark"] .wishlist-card-body h3 a:hover {
+    color: var(--eths-green-glow);
+}
+html[data-theme="dark"] .wishlist-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .wishlist-card-img {
+    background: var(--bg-elevated);
+}
+html[data-theme="dark"] .wishlist-remove,
+html[data-theme="dark"] .wl-btn-view {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+html[data-theme="dark"] .wishlist-remove { color: #F87171; }
+html[data-theme="dark"] .wl-btn-view:hover { background: #1E2936; }
+html[data-theme="dark"] .wishlist-card__processing-inner {
+    background: var(--bg-surface);
+    color: var(--eths-green-glow);
+}
+html[data-theme="dark"] .wishlist-empty p,
+html[data-theme="dark"] .wishlist-card-body .wl-author {
+    color: var(--text-muted);
+}
 </style>
 
 <section class="wishlist-section">

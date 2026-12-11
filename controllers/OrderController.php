@@ -37,8 +37,10 @@ if (empty($cartItems)) {
 
 // Calculate totals
 $subtotal = 0;
+$itemQuantity = 0;
 foreach ($cartItems as $item) {
     $subtotal += $item['price'] * $item['quantity'];
+    $itemQuantity += (int)$item['quantity'];
 }
 
 // Coupon discount
@@ -75,8 +77,18 @@ $address1 = trim($_POST['address_1'] ?? '');
 $address2 = trim($_POST['address_2'] ?? '');
 $notes = trim($_POST['notes'] ?? '');
 $deliveryMethod = $_POST['delivery_method'] ?? 'standard';
-$paymentMethod = $_POST['payment_method'] ?? 'cod';
+$paymentMethod = $_POST['payment_method'] ?? 'card';
 $savedAddressId = $_POST['saved_address_id'] ?? 'new';
+
+// Cash on Delivery is no longer offered
+if ($paymentMethod === 'cod') {
+    $_SESSION['checkout_error'] = 'Cash on Delivery is not available. Please pay online.';
+    header('Location: ' . BASE_URL . 'checkout.php');
+    exit;
+}
+if ($paymentMethod !== 'card' && $paymentMethod !== 'whatsapp') {
+    $paymentMethod = 'card';
+}
 
 // If using a saved address, load it (Sri Lanka addresses)
 if ($savedAddressId !== 'new' && !empty($savedAddressId)) {
@@ -116,8 +128,8 @@ if ($savedAddressId !== 'new' && !empty($savedAddressId)) {
     }
 }
 
-// Recalculate delivery after address/country resolution
-$deliveryFee = $shippingDAL->calculateFee($shippingCountry, $subtotal);
+// Recalculate delivery after address/country resolution (fee × quantity)
+$deliveryFee = $shippingDAL->calculateFee($shippingCountry, $subtotal, $itemQuantity);
 $total = $subtotal - $discount + $deliveryFee;
 $pointsToEarn = PointsDAL::calculatePoints($total);
 

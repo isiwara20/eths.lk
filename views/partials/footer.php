@@ -98,7 +98,7 @@
                             <p class="payment-title">We Accept</p>
                             <div class="payment-icons">
                                 <?php echo render_asset_image('assets/images/payment-methods.png', [
-                                    'alt' => 'Visa, Mastercard, Cash on Delivery, Bank Transfer',
+                                    'alt' => 'Visa, Mastercard, and online payment methods',
                                     'class' => 'payment-methods-banner',
                                     'loading' => 'lazy',
                                     'width' => 420,
@@ -259,6 +259,19 @@
         .footer-map-frame { height: 220px; }
         .footer-map-modal { padding: 20px 16px; }
     }
+    html[data-theme="dark"] .logout-modal,
+    html[data-theme="dark"] .footer-map-modal { background: #111820; border: 1px solid #2A3644; color: #D1D9E0; }
+    html[data-theme="dark"] .logout-modal h3,
+    html[data-theme="dark"] .footer-map-modal h3 { color: #E8EEF2; }
+    html[data-theme="dark"] .logout-modal p,
+    html[data-theme="dark"] .footer-map-address { color: #94A3B8; }
+    html[data-theme="dark"] .logout-modal-icon { background: rgba(239, 68, 68, 0.16); }
+    html[data-theme="dark"] .logout-cancel-btn,
+    html[data-theme="dark"] .footer-map-close { background: #151B22; color: #E8EEF2; border: 1px solid #2A3644; }
+    html[data-theme="dark"] .logout-cancel-btn:hover,
+    html[data-theme="dark"] .footer-map-close:hover { background: #1E2936; }
+    html[data-theme="dark"] .footer-map-modal h3 i { color: #38BDF8; }
+    html[data-theme="dark"] .footer-map-frame { border-color: #2A3644; }
     </style>
 
     <script>
@@ -735,6 +748,9 @@
     .subscribe-modal p { font-size:13px; color:#666; line-height:1.6; margin-bottom:24px; }
     .subscribe-modal-btn { padding:12px 30px; background:#0D85B8; color:#ffffff; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; }
     .subscribe-modal-btn:hover { transform:translateY(-1px); box-shadow:0 4px 14px rgba(0,82,212,0.3); }
+    html[data-theme="dark"] .subscribe-modal { background:#111820; border:1px solid #2A3644; }
+    html[data-theme="dark"] .subscribe-modal h3 { color:#E8EEF2; }
+    html[data-theme="dark"] .subscribe-modal p { color:#94A3B8; }
     </style>
 
     <?php 

@@ -279,6 +279,56 @@ require_once __DIR__ . '/views/partials/header.php';
     .warranty-grid, .warranty-claim-panel .form-row { grid-template-columns: 1fr; }
     .warranty-product-head { grid-template-columns: 1fr; text-align: center; justify-items: center; }
 }
+
+/* Dark mode overrides */
+html[data-theme="dark"] .warranty-section { background: var(--bg-page); }
+html[data-theme="dark"] .warranty-search,
+html[data-theme="dark"] .warranty-card,
+html[data-theme="dark"] .warranty-success-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-body);
+}
+html[data-theme="dark"] .warranty-product-head {
+    background: var(--bg-elevated);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .warranty-product-thumb,
+html[data-theme="dark"] .warranty-product-placeholder,
+html[data-theme="dark"] .warranty-success-claim {
+    background: var(--bg-elevated);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .warranty-search-form input,
+html[data-theme="dark"] .warranty-claim-panel input,
+html[data-theme="dark"] .warranty-claim-panel select,
+html[data-theme="dark"] .warranty-claim-panel textarea {
+    background: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+html[data-theme="dark"] .warranty-search-form input:focus {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .warranty-card h3,
+html[data-theme="dark"] .warranty-field p,
+html[data-theme="dark"] .warranty-claim-panel label,
+html[data-theme="dark"] .warranty-form-overlay-inner,
+html[data-theme="dark"] .warranty-form-overlay span,
+html[data-theme="dark"] .warranty-success-title {
+    color: var(--text-primary);
+}
+html[data-theme="dark"] .warranty-product-meta p,
+html[data-theme="dark"] .warranty-field label,
+html[data-theme="dark"] .warranty-success-text {
+    color: var(--text-muted);
+}
+html[data-theme="dark"] .warranty-active-claim-note {
+    background: rgba(234, 88, 12, 0.16);
+    color: #FDBA74;
+}
 </style>
 
 <div class="product-page-breadcrumb">
@@ -318,13 +368,13 @@ require_once __DIR__ . '/views/partials/header.php';
             <div class="warranty-card warranty-empty"><p><?php echo htmlspecialchars($searchError); ?></p></div>
             <?php elseif (empty($warrantyItems)): ?>
             <div class="warranty-card warranty-empty">
-                <h3 style="color:#0E141B;">No warranty record found</h3>
+                <h3 style="color:var(--text-primary, #0E141B);">No warranty record found</h3>
                 <p>Please check your invoice or serial number and try again.</p>
             </div>
             <?php else: ?>
                 <?php if (count($warrantyItems) > 1): ?>
                 <div class="warranty-card" style="padding:14px 18px;">
-                    <p style="margin:0;font-size:13px;color:#4b5563;">
+                    <p style="margin:0;font-size:13px;color:var(--text-body, #4b5563);">
                         <i class="fas fa-info-circle" style="color:#119655;margin-right:6px;"></i>
                         This invoice contains multiple products. Please choose the relevant product and submit the claim for that item.
                     </p>

@@ -597,6 +597,61 @@ $isAllProductsView = $viewAllProducts && empty($selectedCategory) && empty($sear
         gap: 10px;
     }
 }
+
+/* Dark mode overrides */
+html[data-theme="dark"] .shop-section {
+    background: var(--bg-page);
+    color: var(--text-body);
+}
+
+html[data-theme="dark"] .sidebar-card,
+html[data-theme="dark"] .subcategory-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .sidebar-card h3,
+html[data-theme="dark"] .shop-header h2,
+html[data-theme="dark"] .empty-state h3,
+html[data-theme="dark"] .subcat-section-title span,
+html[data-theme="dark"] .subcategory-card-title {
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .sidebar-cat-list li a,
+html[data-theme="dark"] .sidebar-subcat-list li a,
+html[data-theme="dark"] .shop-header p,
+html[data-theme="dark"] .empty-state p {
+    color: var(--text-body);
+}
+
+html[data-theme="dark"] .sidebar-cat-list li a:hover,
+html[data-theme="dark"] .sidebar-subcat-list li a:hover {
+    background: var(--bg-elevated);
+    color: var(--eths-blue-glow);
+}
+
+html[data-theme="dark"] .sidebar-cat-list li a.active,
+html[data-theme="dark"] .sidebar-subcat-list li a.active {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--eths-green-glow);
+}
+
+html[data-theme="dark"] .sidebar-cat-list li a.hot-deals-link:hover,
+html[data-theme="dark"] .sidebar-cat-list li a.hot-deals-link.active {
+    background: rgba(239, 68, 68, 0.14);
+    color: #FCA5A5;
+}
+
+html[data-theme="dark"] .subcategory-card-img,
+html[data-theme="dark"] .shop-category-card-icon {
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+}
+
+html[data-theme="dark"] .shop-divider {
+    background: var(--border-subtle);
+}
 </style>
 
 <!-- Breadcrumb -->

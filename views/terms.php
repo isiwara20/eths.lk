@@ -100,11 +100,11 @@ require_once __DIR__ . '/partials/header.php';
                 <h2>9. Payments</h2>
                 <p>Accepted payment methods may include, as shown at checkout:</p>
                 <ul>
-                    <li>Cash on Delivery (COD), where available</li>
-                    <li>Bank transfer</li>
-                    <li>QR payments</li>
                     <li>Online payment gateway (credit/debit cards including Visa, Mastercard, American Express, and other methods displayed at checkout)</li>
+                    <li>Bank transfer, where offered</li>
+                    <li>QR payments, where offered</li>
                 </ul>
+                <p>Cash on Delivery (COD) is not available.</p>
                 <p>Orders may be processed only after payment verification where applicable. All online payments are processed through secure, encrypted connections. We do not store full card details on our servers.</p>
 
                 <h2>10. Shipping and Delivery</h2>

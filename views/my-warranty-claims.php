@@ -58,9 +58,9 @@ require_once __DIR__ . '/partials/header.php';
             <main class="profile-main">
                 <?php if (empty($claims)): ?>
                 <div class="profile-card" style="text-align:center; padding:40px 24px;">
-                    <i class="fas fa-shield-alt" style="font-size:2rem; color:#119655; margin-bottom:12px;"></i>
-                    <h3 style="margin:0 0 8px; color:#0E141B;">No warranty claims yet</h3>
-                    <p style="color:#888; margin:0 0 18px;">Submit a claim from the warranty check page if your product is still under warranty.</p>
+                    <i class="fas fa-shield-alt" style="font-size:2rem; color:var(--eths-green-glow, #119655); margin-bottom:12px;"></i>
+                    <h3 style="margin:0 0 8px; color:var(--text-primary, #0E141B);">No warranty claims yet</h3>
+                    <p style="color:var(--text-muted, #888); margin:0 0 18px;">Submit a claim from the warranty check page if your product is still under warranty.</p>
                     <a href="<?php echo BASE_URL; ?>warranty.php" style="display:inline-flex; align-items:center; gap:8px; padding:12px 22px; background:#0D85B8; color:#ffffff; border-radius:10px; text-decoration:none; font-weight:600; font-size:13px;">
                         <i class="fas fa-search"></i> Check Warranty
                     </a>
@@ -72,19 +72,19 @@ require_once __DIR__ . '/partials/header.php';
                     <div class="profile-card" style="margin-bottom:16px; border-left:4px solid <?php echo $status === 'replaced' ? '#16a34a' : ($status === 'approved' ? '#119655' : ($status === 'rejected' ? '#ef4444' : '#ea580c')); ?>;">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
                             <div>
-                                <h3 style="margin:0 0 4px; font-size:16px; color:#0E141B;"><?php echo htmlspecialchars($claim['product_name']); ?></h3>
-                                <p style="margin:0; font-size:12px; color:#888;">Claim #<?php echo htmlspecialchars($claim['claim_number']); ?></p>
+                                <h3 style="margin:0 0 4px; font-size:16px; color:var(--text-primary, #0E141B);"><?php echo htmlspecialchars($claim['product_name']); ?></h3>
+                                <p style="margin:0; font-size:12px; color:var(--text-muted, #888);">Claim #<?php echo htmlspecialchars($claim['claim_number']); ?></p>
                             </div>
-                            <span style="font-size:11px; font-weight:700; text-transform:uppercase; padding:5px 12px; border-radius:20px; background:#f0f5fc; color:#0E141B;">
+                            <span style="font-size:11px; font-weight:700; text-transform:uppercase; padding:5px 12px; border-radius:20px; background:var(--bg-elevated, #f0f5fc); color:var(--text-primary, #0E141B); border:1px solid var(--border-color, transparent);">
                                 <?php echo htmlspecialchars(ezymart_warranty_claim_status_label($status)); ?>
                             </span>
                         </div>
-                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; font-size:13px; color:#444;">
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; font-size:13px; color:var(--text-body, #444);">
                             <div><strong>Issue:</strong> <?php echo htmlspecialchars($claim['issue_type']); ?></div>
                             <div><strong>Serial:</strong> <?php echo htmlspecialchars($claim['serial_number']); ?></div>
                             <div><strong>Submitted:</strong> <?php echo date('d M Y', strtotime($claim['created_at'])); ?></div>
                         </div>
-                        <p style="margin:12px 0 0; font-size:13px; color:#555; line-height:1.6;"><?php echo nl2br(htmlspecialchars($claim['issue_description'])); ?></p>
+                        <p style="margin:12px 0 0; font-size:13px; color:var(--text-body, #555); line-height:1.6;"><?php echo nl2br(htmlspecialchars($claim['issue_description'])); ?></p>
                         <?php if ($status === 'approved' || $status === 'replaced'): ?>
                         <p style="margin:12px 0 0; font-size:12px; color:#16a34a;"><i class="fas fa-info-circle"></i> You may bring the product to our store or send it via courier service.</p>
                         <?php endif; ?>

@@ -65,7 +65,7 @@ require_once __DIR__ . '/partials/header.php';
 
                 <h3>3.3 Payment Information</h3>
                 <ul>
-                    <li>Payment method selected (e.g. card, bank transfer, COD, QR payment)</li>
+                    <li>Payment method selected (e.g. card, bank transfer, QR payment)</li>
                     <li>Transaction references and payment status</li>
                     <li>Bank transfer or QR payment references (where applicable)</li>
                 </ul>
